@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Associations professionnelles – iranien.fr</title>
+<meta name="claude:search" content="Répertoire bilingue des associations professionnelles persanophones en France (santé, droit, ingénierie, recherche, entreprise…), avec recherche par métier et formulaire de référencement.">
+<meta name="description" content="Associations professionnelles persanophones en France : médecins, juristes, ingénieurs, chercheurs, entrepreneurs, artistes. Réseaux, entraide et contacts.">
+<link rel="canonical" href="https://www.iranien.fr/associations.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iranien.fr">
+<meta property="og:title" content="Associations professionnelles – iranien.fr">
+<meta property="og:description" content="Associations professionnelles persanophones en France : médecins, juristes, ingénieurs, chercheurs, entrepreneurs, artistes. Réseaux, entraide et contacts.">
+<meta property="og:url" content="https://www.iranien.fr/associations.html">
+<meta property="og:image" content="https://www.iranien.fr/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="assos">
+<header class="top" id="top"></header>
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tools input{flex:1 1 280px;font:16px var(--sans);min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.dir{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin-top:26px}
+.sec{scroll-margin-top:110px;border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg)}
+.sec:target{border-color:var(--saf);box-shadow:0 0 0 3px color-mix(in srgb,var(--saf) 35%,transparent)}
+.sec h3{margin:0}.sec .fa{color:var(--tq);font-size:15px}.sec .who{color:var(--mute);font-size:14px;margin:6px 0}
+.sec .empty{color:var(--mute);font-size:14.5px;margin:10px 0 6px}
+.asso{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}.asso b{display:block}
+.why{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:18px}
+</style>
+<section class="band soft">
+ <div class="wrap">
+  <h1>Associations professionnelles<span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">انجمن‌ها و شبکه‌های حرفه‌ای فارسی‌زبانان در فرانسه</span></h1>
+  <p class="lead">Médecins, juristes, ingénieurs, chercheurs, entrepreneurs : les réseaux qui rassemblent les professionnels persanophones en France, pour l'entraide, le partage d'expérience et l'accueil des nouveaux arrivants.</p>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Rechercher : médecins, avocats, ingénieurs, Paris…" aria-label="Rechercher une association professionnelle">
+   <a class="btn" href="proposer.html#association">Référencer une association</a>
+  </div>
+  <div class="dir" id="dir"></div>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <h2>Pourquoi référencer votre association ?<span class="fa">چرا انجمن خود را ثبت کنید؟</span></h2>
+  <div class="why">
+   <div class="card"><h3>Être trouvé</h3><p>Un médecin, un avocat ou un ingénieur qui arrive en France cherche d'abord des confrères qui parlent sa langue.</p></div>
+   <div class="card"><h3>Accueillir</h3><p>Équivalences de diplômes, inscription à un ordre, premiers postes : vos membres ont l'expérience que les nouveaux venus recherchent.</p></div>
+   <div class="card"><h3>Faire connaître vos événements</h3><p>Congrès, soirées, conférences : ils peuvent aussi paraître dans l'<a href="agenda.html">agenda</a>.</p></div>
+  </div>
+  <p class="note" style="margin-top:18px">Sont référencées gratuitement les associations à vocation professionnelle, scientifique ou d'entraide, déclarées en France et respectant la <a href="a-propos.html#charte">charte de neutralité</a> : aucune association à objet politique ou religieux.</p>
+ </div>
+</section>
+<footer class="tile foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+{
+ const dir = document.getElementById('dir'), q = document.getElementById('q');
+ const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const draw = () => {
+  const t = norm(q.value.trim());
+  const html = PROCATS.map(c => {
+   const hitCat = !t || norm(c.join(' ')).includes(t);
+   const hits = ASSOS.filter(a => a.cat === c[0] && (hitCat || norm(Object.values(a).join(' ')).includes(t)));
+   if (t && !hitCat && !hits.length) return '';
+   return `<section class="sec" id="${c[0]}"><h3>${esc(c[1])}</h3><div class="fa">${esc(c[2])}</div><p class="who">${esc(c[3])}</p>` +
+    (hits.length ? hits.map(a => `<div class="asso"><b>${esc(a.nom)}</b>${esc(a.ville||'')}${a.texte?'<br>'+esc(a.texte):''}${a.web?`<br><a href="${esc(a.web)}" rel="noopener" target="_blank">Site de l'association</a>`:''}</div>`).join('')
+     : `<p class="empty">Aucune association référencée pour l'instant.</p><a href="proposer.html#association">Proposer la vôtre →</a>`) + '</section>';
+  }).join('');
+  dir.innerHTML = html || '<p>Aucun résultat. <a href="proposer.html#association">Proposez une association</a>.</p>';
+ };
+ q.addEventListener('input', draw); draw();
+ if (location.hash) { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+}
+</script>
+</body>
+</html>

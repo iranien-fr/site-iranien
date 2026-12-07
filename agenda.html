@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda culturel – iranien.fr</title>
+<meta name="claude:search" content="Agenda culturel persan en France : concerts, cinéma, théâtre et fêtes du calendrier persan, filtrable par type et classé par mois.">
+<meta name="description" content="Agenda culturel persan en France : concerts, cinéma, théâtre, expositions, Norouz, Yalda.">
+<link rel="canonical" href="https://www.iranien.fr/agenda.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iranien.fr">
+<meta property="og:title" content="Agenda culturel – iranien.fr">
+<meta property="og:description" content="Agenda culturel persan en France : concerts, cinéma, théâtre, expositions, Norouz, Yalda.">
+<meta property="og:url" content="https://www.iranien.fr/agenda.html">
+<meta property="og:image" content="https://www.iranien.fr/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="agenda">
+<header class="top" id="top"></header>
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--tq);color:#fff;border-color:var(--tq)}
+.mo{font:600 24px var(--serif);margin:26px 0 12px;color:var(--tq);text-transform:capitalize}
+</style>
+<section class="band">
+ <div class="wrap" style="max-width:920px">
+  <h1>Agenda culturel<span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">تقویم فرهنگی و هنری</span></h1>
+  <p class="lead">Concerts, cinéma, théâtre, expositions, conférences et grandes fêtes du calendrier persan, partout en France.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filtrer par type"></div>
+  <div id="list"></div>
+  <div class="card" style="margin-top:30px;background:var(--soft)">
+   <h3>Vous organisez un événement ?</h3>
+   <p>Envoyez-le-nous : il est publié gratuitement, après relecture, s'il a un caractère culturel, artistique, festif ou pratique.</p>
+   <p><a class="btn" href="proposer.html#evenement">Proposer un événement</a></p>
+  </div>
+  <p class="note" style="margin-top:16px">Les informations sont données sous réserve de modification par les organisateurs : vérifiez toujours auprès d'eux avant de vous déplacer.</p>
+ </div>
+</section>
+<footer class="tile foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+{
+ const types = ['Tout', ...new Set(EVENTS.map(e => e.type))];
+ let cur = 'Tout';
+ const F = document.getElementById('filters'), L = document.getElementById('list');
+ const draw = () => {
+  F.innerHTML = types.map(t => `<button type="button" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  const ev = upcoming().filter(e => cur === 'Tout' || e.type === cur);
+  let last = '', out = '';
+  for (const e of ev) {
+   const m = new Date(evKey(e)).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+   if (m !== last) { if (last) out += '</div>'; out += `<h2 class="mo">${esc(m)}</h2><div class="evs">`; last = m; }
+   out += evCard(e);
+  }
+  L.innerHTML = ev.length ? out + '</div>' : '<p>Aucun événement de ce type pour le moment.</p>';
+ };
+ F.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { cur = b.dataset.t; draw(); } });
+ draw();
+}
+</script>
+</body>
+</html>

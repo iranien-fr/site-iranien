@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annuaire – iranien.fr</title>
+<meta name="claude:search" content="Annuaire bilingue des professionnels, commerces et associations persanophones en France, avec recherche et catégories (santé, avocats, traducteurs, restaurants, épiceries…).">
+<meta name="description" content="Annuaire des professionnels persanophones en France : médecins, avocats, traducteurs assermentés, restaurants, épiceries, cours de persan, associations.">
+<link rel="canonical" href="https://www.iranien.fr/annuaire.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iranien.fr">
+<meta property="og:title" content="Annuaire – iranien.fr">
+<meta property="og:description" content="Annuaire des professionnels persanophones en France : médecins, avocats, traducteurs assermentés, restaurants, épiceries, cours de persan, associations.">
+<meta property="og:url" content="https://www.iranien.fr/annuaire.html">
+<meta property="og:image" content="https://www.iranien.fr/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="annuaire">
+<header class="top" id="top"></header>
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tools input,.tools select{font:16px var(--sans);min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tools input{flex:1 1 280px}
+.dir{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:26px}
+.sec{scroll-margin-top:110px;border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg)}
+.sec h3{margin:0}.sec .fa{color:var(--tq);font-size:15px}
+.sec .empty{color:var(--mute);font-size:14.5px;margin:10px 0 6px}
+.sec:target{border-color:var(--saf);box-shadow:0 0 0 3px color-mix(in srgb,var(--saf) 35%,transparent)}
+.fiche{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.fiche b{display:block}.fiche .cui{display:block;font-size:13.5px;color:var(--tq)}.fiche .nv{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}.cnt{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+#restaurants,.soon{grid-column:1/-1}.soon .who{color:var(--mute);font-size:14.5px;margin:6px 0 10px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14.5px}.chips a:hover{border-color:var(--tq);color:var(--tq)}#restaurants .list{columns:3 260px;column-gap:24px}#restaurants .fiche{break-inside:avoid}
+</style>
+<section class="band soft">
+ <div class="wrap">
+  <h1>L'annuaire<span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">راهنمای مشاغل و خدمات فارسی‌زبان در فرانسه</span></h1>
+  <p class="lead">Médecins, avocats, traducteurs, commerces, professeurs, artistes et associations qui accueillent en persan. L'inscription est gratuite et chaque fiche est relue avant publication.</p>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Rechercher : afghan, Lyon, traducteur, épicerie…" aria-label="Rechercher dans l'annuaire">
+   <a class="btn" href="proposer.html#fiche">Inscrire mon activité</a>
+  </div>
+  <div class="dir" id="dir"></div>
+  <p class="note" style="margin-top:22px">Les restaurants ont été référencés par l'équipe à partir de sources publiques (décembre 2026) : les établissements peuvent compléter, corriger ou retirer leur fiche à tout moment. Professionnels de santé : votre fiche se limite aux informations factuelles (spécialité, adresse, langues parlées, prise de rendez-vous), conformément au code de déontologie.</p>
+ </div>
+</section>
+<footer class="tile foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+{
+ const dir = document.getElementById('dir'), q = document.getElementById('q');
+ const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ const draw = () => {
+  const t = norm(q.value.trim());
+  const empty = [];
+  const html = CATS.map(c => {
+   const fs = FICHES.filter(f => f.cat === c[0]);
+   const hitCat = !t || norm(c[1] + ' ' + c[2]).includes(t);
+   const hits = fs.filter(f => !t || hitCat || norm(Object.values(f).join(' ')).includes(t));
+   if (!hits.length && !(t && hitCat)) { if (!t || hitCat) empty.push(c); return ''; }
+   return `<section class="sec" id="${c[0]}"><h3>${esc(c[1])}</h3><div class="fa">${esc(c[2])}</div>` +
+    (hits.length ? `<p class="cnt">${hits.length} adresse${hits.length>1?'s':''}</p>` + '<div class="list">' + hits.slice().sort((a,b)=>{const k=f=>String(f.ville||'').replace(/^\d+\s*/,'')+' '+String(f.ville||'');return k(a).localeCompare(k(b),'fr')}).map(f => `<div class="fiche"><b>${esc(f.nom)}</b><span class="cui">${esc(f.cuisine||'')}</span>${esc([f.adresse,f.ville].filter(Boolean).join(', '))}${f.langues?' · '+esc(f.langues):''}${f.tel?`<br><a href="tel:${esc(f.tel.replace(/\s/g,''))}">${esc(f.tel)}</a>`:''}${f.web?`<br><a href="${esc(f.web)}" rel="noopener" target="_blank">Site web</a>`:''}${f.verif===false?`<span class="nv">Fiche non vérifiée par l'établissement · <a href="mailto:contact@iranien.fr?subject=${encodeURIComponent('Fiche '+f.nom+' – '+f.ville)}">corriger ou retirer</a></span>`:''}</div>`).join('') + '</div>'
+     : `<p class="empty">Aucune fiche publiée pour l'instant.</p><a href="proposer.html#fiche">Être le premier à s'inscrire →</a>`) + '</section>';
+  }).join('');
+  const more = empty.length ? `<section class="sec soon"><h3>Bientôt dans l'annuaire</h3><div class="fa">به زودی</div><p class="who">Ces catégories attendent leurs premières fiches. Vous exercez dans l'une d'elles ? L'inscription est gratuite.</p><div class="chips">${empty.map(c => `<a href="proposer.html#fiche" id="${c[0]}">${esc(c[1])}</a>`).join('')}</div></section>` : '';
+  dir.innerHTML = (html + more) || '<p>Aucun résultat. <a href="proposer.html#fiche">Proposez une fiche</a>.</p>';
+ };
+ const p = new URLSearchParams(location.search).get('q'); if (p) q.value = p;
+ q.addEventListener('input', draw); draw();
+ if (location.hash) { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+}
+</script>
+</body>
+</html>
