@@ -7,21 +7,22 @@ const NAV = [
  ['associations.html','Réseaux pro','انجمن‌های حرفه‌ای','assos'],
  ['agenda.html','Agenda','رویدادها','agenda'],
  ['culture.html','Culture','فرهنگ','culture'],
- ['proposer.html','Proposer','ثبت اطلاعات','proposer'],
+ ['cuisine.html','Cuisine','آشپزی','cuisine'],
+ ['pratique.html','Vie pratique','راهنمای زندگی','pratique'],
  ['a-propos.html','À propos','درباره ما','apropos']
 ];
 const head = document.getElementById('top');
 if (head) head.innerHTML = `<div class="wrap">
  <a class="brand" href="index.html">${LOGO}<span><b>iranien.fr</b><small>خانهٔ فارسی‌زبانان فرانسه</small></span></a>
  <button class="navbtn" id="navbtn" aria-expanded="false" aria-controls="menu">Menu</button>
- <nav class="menu" id="menu" aria-label="Menu principal">${NAV.map(n=>`<a href="${n[0]}"${n[3]===page?' aria-current="page"':''}>${n[1]}<span>${n[2]}</span></a>`).join('')}</nav>
+ <nav class="menu" id="menu" aria-label="Menu principal">${NAV.map(n=>`<a href="${n[0]}"${n[3]===page?' aria-current="page"':''}>${n[1]}<span>${n[2]}</span></a>`).join('')}<a class="menu-cta" href="proposer.html"${page==='proposer'?' aria-current="page"':''}>Proposer<span>ثبت اطلاعات</span></a></nav>
  <div class="date"><span id="dfr"></span><span class="fa" id="dfa"></span></div></div>`;
 const foot = document.getElementById('foot');
 if (foot) foot.innerHTML = `<div class="wrap">
  <div><a class="brand" href="index.html" style="color:#fff">${LOGO}<span><b>iranien.fr</b><small style="color:#cfe5e2">خانهٔ فارسی‌زبانان فرانسه</small></span></a>
  <p style="margin-top:14px">Le site des persanophones de France et de toutes celles et ceux qui aiment la culture persane. Indépendant, apolitique et non confessionnel.</p>
  <p class="fa">سایت فارسی‌زبانان فرانسه و همهٔ دوستداران فرهنگ ایرانی. مستقل، غیرسیاسی و غیرمذهبی.</p></div>
- <div><h4>Explorer</h4><ul>${NAV.map(n=>`<li><a href="${n[0]}">${n[1]}</a></li>`).join('')}</ul></div>
+ <div><h4>Explorer</h4><ul>${NAV.map(n=>`<li><a href="${n[0]}">${n[1]}</a></li>`).join('')}<li><a href="proposer.html">Proposer une fiche ou un événement</a></li></ul></div>
  <div><h4>Contact</h4><p><a href="mailto:contact@iranien.fr">contact@iranien.fr</a></p><p>Une question, une correction, une idée ? Écrivez-nous.</p></div>
  <div class="legal"><span>© ${new Date().getFullYear()} iranien.fr</span><span><a href="a-propos.html#charte">Charte de neutralité</a> · <a href="a-propos.html#mentions">Mentions légales</a></span></div></div>`;
 const d = new Date();

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuisine persane et afghane – iranien.fr</title>
+<meta name="claude:search" content="Page de recettes iraniennes et afghanes expliquées pas à pas : ghormeh sabzi, riz chelow et tahdig, kashk-e bademjan, joujeh kabab, ash reshteh, sholeh zard, kabuli palaw et mantu. Filtre par pays et fiches dépliables.">
+<meta name="description" content="Recettes iraniennes et afghanes pas à pas : ghormeh sabzi, tahdig, kashk-e bademjan, joujeh kabab, ash reshteh, sholeh zard, kabuli palaw, mantu.">
+<link rel="canonical" href="https://www.iranien.fr/cuisine.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iranien.fr">
+<meta property="og:title" content="Cuisine persane et afghane – iranien.fr">
+<meta property="og:description" content="Recettes iraniennes et afghanes pas à pas : ghormeh sabzi, tahdig, kashk-e bademjan, joujeh kabab, ash reshteh, sholeh zard, kabuli palaw, mantu.">
+<meta property="og:url" content="https://www.iranien.fr/cuisine.html">
+<meta property="og:image" content="https://www.iranien.fr/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cuisine">
+<header class="top" id="top"></header>
+<style>
+.rf{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.rf button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.rf button[aria-pressed=true]{background:var(--tq);color:#fff;border-color:var(--tq)}
+.recipes{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:start}
+.rc{border:1px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden}
+.rc summary{list-style:none;cursor:pointer;padding:20px 22px;display:grid;gap:4px}
+.rc summary::-webkit-details-marker{display:none}
+.rc summary h3{margin:6px 0 0}.rc summary .fa{color:var(--tq);font-size:16px;text-align:left}.rc summary .chip{justify-self:start}
+.rc .meta{font-size:14px;color:var(--mute)}
+.rc .more{font-size:14px;color:var(--tq);font-weight:600;margin-top:6px}
+.rc[open] .more{display:none}
+.rc .in{padding:0 22px 22px;border-top:1px dashed var(--line)}
+.rc h4{font:600 15px var(--sans);margin:16px 0 6px;color:var(--tq)}
+.rc ul,.rc ol{margin:0;padding-inline-start:20px}.rc li{margin:3px 0}
+.rc .tip{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:14px;font-size:15px}
+</style>
+<section class="band soft">
+ <div class="wrap">
+  <h1>Cuisine persane et afghane<span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">آشپزی ایرانی و افغانی</span></h1>
+  <p class="lead">Les grands classiques de la table iranienne et afghane, expliqués simplement, avec des ingrédients que l'on trouve en France. Les herbes séchées, le kashk et le safran se trouvent dans les <a href="annuaire.html#epiceries">épiceries de l'annuaire</a>.</p>
+  <div class="rf" id="rf" role="group" aria-label="Filtrer les recettes"><button type="button" data-p="" aria-pressed="true">Toutes</button><button type="button" data-p="Iran" aria-pressed="false">Iran</button><button type="button" data-p="Afghanistan" aria-pressed="false">Afghanistan</button></div>
+  <div class="recipes" id="recipes"></div>
+  <p class="note" style="margin-top:20px">Chaque famille a sa recette : ces versions sont des bases à adapter. Vous avez une recette de famille à partager ? <a href="proposer.html#benevole">Écrivez-nous</a>.</p>
+ </div>
+</section>
+<footer class="tile foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+{
+ const R = [
+  {p:'Iran', n:'Ghormeh sabzi', fa:'قورمه‌سبزی', t:'Ragoût aux herbes', d:'3 h · 6 personnes',
+   i:['800 g d’épaule d’agneau ou de bœuf en dés','2 oignons émincés','1 c. à café de curcuma','250 g de haricots rouges (trempés la veille)','400 g d’herbes fraîches hachées très fin : persil, coriandre, ciboulette ou poireau, un peu de fenugrec (ou 80 g de mélange séché « sabzi ghormeh »)','4 citrons séchés (limoo amani), percés','Sel, poivre, huile'],
+   s:['Faire dorer les oignons dans l’huile, ajouter la viande et le curcuma, saisir 10 minutes.','Couvrir d’eau, ajouter les haricots égouttés, laisser mijoter 1 heure à couvert.','Pendant ce temps, faire revenir les herbes dans un peu d’huile 15 à 20 minutes, jusqu’à ce qu’elles foncent et sentent bon, sans brûler.','Ajouter les herbes et les citrons séchés au ragoût, saler, poivrer, et laisser mijoter encore 1 heure à feu doux, jusqu’à une sauce épaisse.','Servir avec du riz chelow.'],
+   tip:'Le secret, c’est la cuisson lente des herbes : elles doivent devenir vert foncé, presque noires, avant d’aller dans la cocotte.'},
+  {p:'Iran', n:'Riz chelow et tahdig', fa:'چلو و ته‌دیگ', t:'Riz à la vapeur et sa croûte dorée', d:'1 h 30 · 6 personnes',
+   i:['500 g de riz basmati','Gros sel','4 c. à soupe d’huile ou de beurre clarifié','1 pincée de safran infusée dans 3 c. à soupe d’eau chaude','Facultatif : fines tranches de pomme de terre ou pain lavash pour le fond'],
+   s:['Rincer le riz jusqu’à ce que l’eau soit claire, puis le laisser tremper 1 heure dans de l’eau salée.','Le plonger 6 à 8 minutes dans une grande casserole d’eau bouillante salée : le grain doit rester ferme au centre. Égoutter et rincer à l’eau tiède.','Dans une casserole à fond épais, chauffer l’huile, couvrir le fond de pommes de terre ou de lavash (ou d’un peu de riz mélangé à du yaourt et du safran).','Remettre le riz en dôme, faire quelques trous avec le manche d’une cuillère, arroser d’un peu d’eau et d’huile.','Couvrir avec un torchon sous le couvercle, cuire 10 minutes à feu moyen puis 40 minutes à feu très doux. Arroser une partie du riz de safran, et servir le tahdig en morceaux à part.'],
+   tip:'Le torchon sous le couvercle absorbe la vapeur : c’est lui qui rend le riz léger et le tahdig croustillant.'},
+  {p:'Iran', n:'Kashk-e bademjan', fa:'کشک بادمجان', t:'Caviar d’aubergine au kashk', d:'1 h · 4 personnes',
+   i:['3 aubergines','2 oignons émincés finement','4 gousses d’ail','1 c. à soupe de menthe séchée','1/2 c. à café de curcuma','150 g de kashk (lait fermenté, en épicerie iranienne)','Noix concassées, huile'],
+   s:['Éplucher et couper les aubergines, les faire dorer à l’huile (ou les cuire au four), puis les écraser.','Faire frire les oignons jusqu’à ce qu’ils soient bien dorés, en réserver une partie pour la décoration.','Ajouter l’ail et le curcuma, puis la purée d’aubergines et un peu d’eau ; laisser cuire 10 minutes.','Hors du feu, incorporer la plus grande partie du kashk.','Faire grésiller la menthe 30 secondes dans l’huile. Servir avec un filet de kashk, les oignons frits, la menthe et les noix, accompagné de pain.'],
+   tip:'Le kashk est très salé : goûtez avant d’ajouter du sel.'},
+  {p:'Iran', n:'Joujeh kabab', fa:'جوجه‌کباب', t:'Brochettes de poulet au safran', d:'30 min + 4 h de marinade · 4 personnes',
+   i:['800 g de blancs ou hauts de cuisse de poulet en gros dés','1 gros oignon râpé','Le jus de 2 citrons','3 c. à soupe d’huile d’olive','2 c. à soupe de yaourt (facultatif)','1 pincée de safran infusée dans 3 c. à soupe d’eau chaude','Sel, poivre, beurre fondu','Tomates à griller'],
+   s:['Mélanger l’oignon râpé, le citron, l’huile, le yaourt, le safran, le sel et le poivre.','Y mettre le poulet, couvrir et laisser mariner au moins 4 heures au frais (idéalement une nuit).','Enfiler sur des brochettes plates, en alternant avec les tomates sur des brochettes à part.','Griller au barbecue ou sous le gril du four, en badigeonnant de beurre fondu au safran.','Servir sur du riz chelow, avec un peu de sumac.'],
+   tip:'Un peu de zeste de citron dans la marinade donne un parfum très frais.'},
+  {p:'Iran', n:'Ash reshteh', fa:'آش رشته', t:'Soupe aux herbes et aux nouilles', d:'2 h 30 · 8 personnes',
+   i:['150 g de pois chiches et 150 g de haricots (trempés la veille)','100 g de lentilles vertes','400 g d’herbes hachées : persil, coriandre, épinards, ciboulette, aneth','200 g de nouilles reshteh (ou linguine fines)','3 oignons, 4 gousses d’ail, 1 c. à café de curcuma','Kashk, menthe séchée, huile'],
+   s:['Cuire les pois chiches et les haricots 1 heure dans 3 litres d’eau.','Ajouter les lentilles et le curcuma, cuire 30 minutes.','Ajouter les herbes, cuire 30 minutes, puis les nouilles cassées en deux, 15 minutes de plus. Saler.','Pendant ce temps, faire frire les oignons et l’ail jusqu’à ce qu’ils dorent, et grésiller la menthe dans l’huile.','Servir garni de kashk, d’oignons frits et d’huile à la menthe.'],
+   tip:'On le prépare traditionnellement pour Norouz et pour souhaiter bon voyage à quelqu’un.'},
+  {p:'Iran', n:'Sholeh zard', fa:'شله‌زرد', t:'Riz au safran et à l’eau de rose', d:'1 h 30 · 6 personnes',
+   i:['200 g de riz rond','1,5 l d’eau','250 g de sucre','1 bonne pincée de safran infusée dans 4 c. à soupe d’eau chaude','3 c. à soupe d’eau de rose','30 g de beurre','Cannelle, pistaches et amandes effilées'],
+   s:['Rincer le riz et le cuire dans l’eau à feu moyen 45 minutes, en remuant, jusqu’à ce qu’il soit très tendre.','Ajouter le sucre et remuer 10 minutes, jusqu’à dissolution.','Ajouter le safran, le beurre et l’eau de rose, laisser épaissir 15 minutes à feu doux.','Verser dans des coupes et laisser refroidir.','Décorer de cannelle, pistaches et amandes.'],
+   tip:'On dessine souvent un motif ou un prénom avec la cannelle : c’est le dessert des fêtes et des vœux.'},
+  {p:'Afghanistan', n:'Kabuli palaw', fa:'قابلی پلو', t:'Riz à l’agneau, carottes et raisins secs', d:'2 h · 6 personnes',
+   i:['1 kg d’agneau (épaule ou souris)','500 g de riz basmati, trempé 1 heure','2 oignons','3 carottes en julienne','100 g de raisins secs blonds','1 c. à soupe de sucre','1 c. à café de cumin, 1 c. à café de cardamome moulue','Amandes et pistaches effilées, huile, sel'],
+   s:['Faire dorer les oignons dans l’huile, ajouter l’agneau, le saisir, couvrir d’eau, saler et laisser mijoter 1 heure. Garder le bouillon.','Faire revenir les carottes avec le sucre quelques minutes, puis les raisins secs jusqu’à ce qu’ils gonflent. Réserver.','Précuire le riz 5 minutes dans l’eau bouillante salée, égoutter.','Dans la cocotte, mettre la viande, le riz, les épices et 500 ml de bouillon. Poser les carottes et les raisins par-dessus.','Couvrir hermétiquement et cuire 30 minutes à feu très doux. Servir parsemé d’amandes et de pistaches.'],
+   tip:'C’est le plat national afghan, celui des grandes occasions.'},
+  {p:'Afghanistan', n:'Mantu', fa:'منتو', t:'Raviolis à la viande, sauce yaourt', d:'1 h 30 · 4 personnes',
+   i:['30 feuilles de pâte à wonton (ou pâte maison)','400 g de bœuf haché','2 oignons hachés finement','1 c. à café de coriandre moulue, poivre noir, sel','Sauce : 200 g de lentilles corail ou de pois cassés cuits dans une sauce tomate','300 g de yaourt mélangé à 1 gousse d’ail râpée','Menthe séchée, piment doux'],
+   s:['Mélanger la viande, les oignons, la coriandre, le sel et le poivre.','Déposer une cuillerée de farce au centre de chaque carré de pâte, replier les quatre coins vers le centre et pincer les bords.','Cuire à la vapeur 30 à 35 minutes sur une grille huilée.','Étaler le yaourt à l’ail sur le plat, poser les mantu dessus, napper de sauce aux lentilles.','Saupoudrer de menthe séchée et de piment doux.'],
+   tip:'On les prépare en famille : chacun plie, et les mantu disparaissent aussi vite qu’ils ont été faits.'}
+ ];
+ const box = document.getElementById('recipes'), F = document.getElementById('rf');
+ const draw = p => {
+  box.innerHTML = R.filter(r => !p || r.p === p).map(r => `<details class="rc"><summary><span class="chip ${r.p==='Iran'?'tq':'pom'}">${esc(r.p)}</span><h3>${esc(r.n)}</h3><span class="fa">${esc(r.fa)}</span><span>${esc(r.t)}</span><span class="meta">${esc(r.d)}</span><span class="more">Voir la recette ↓</span></summary><div class="in"><h4>Ingrédients</h4><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Préparation</h4><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="tip">${esc(r.tip)}</p></div></details>`).join('');
+ };
+ F.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of F.children) x.setAttribute('aria-pressed', x===b); draw(b.dataset.p); });
+ draw('');
+}
+</script>
+</body>
+</html>

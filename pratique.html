@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vie pratique – iranien.fr</title>
+<meta name="claude:search" content="Guide pratique pour les persanophones en France : liens officiels pour le séjour, l'équivalence des diplômes, le permis de conduire, l'exercice des professions de santé, l'apprentissage du français, et un convertisseur de dates entre calendrier persan et grégorien.">
+<meta name="description" content="Démarches en France expliquées simplement, liens officiels et convertisseur de dates persan / grégorien.">
+<link rel="canonical" href="https://www.iranien.fr/pratique.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iranien.fr">
+<meta property="og:title" content="Vie pratique – iranien.fr">
+<meta property="og:description" content="Démarches en France expliquées simplement, liens officiels et convertisseur de dates persan / grégorien.">
+<meta property="og:url" content="https://www.iranien.fr/pratique.html">
+<meta property="og:image" content="https://www.iranien.fr/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="pratique">
+<header class="top" id="top"></header>
+<style>
+.conv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:18px}
+.conv .card{gap:12px}
+.conv .row{display:flex;flex-wrap:wrap;gap:8px}
+.conv input,.conv select{font:16px var(--sans);min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.conv input{width:6.5em}
+.res{font:600 clamp(22px,3vw,28px)/1.3 var(--serif);color:var(--tq);min-height:1.4em}
+.res .fa{display:block;font-size:20px;font-weight:500}
+.guide{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.guide .card p{margin:0}
+.guide .card a.out{font-weight:600;margin-top:auto}
+.sect{scroll-margin-top:110px}
+</style>
+<section class="band soft">
+ <div class="wrap">
+  <h1>Vie pratique<span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">راهنمای زندگی در فرانسه</span></h1>
+  <p class="lead">Les démarches qui reviennent le plus souvent quand on s'installe en France, avec à chaque fois le lien vers le site officiel, seul à faire foi. Et un convertisseur pour passer du calendrier persan au calendrier grégorien.</p>
+  <nav class="sub" aria-label="Rubriques" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><a class="btn ghost" href="#convertisseur">Convertir une date</a><a class="btn ghost" href="#demarches">Démarches</a></nav>
+ </div>
+</section>
+
+<section class="band sect" id="convertisseur">
+ <div class="wrap">
+  <h2>Convertisseur de dates<span class="fa">تبدیل تاریخ شمسی و میلادی</span></h2>
+  <p class="lead">Pratique pour une date de naissance sur un acte, un diplôme ou un document administratif iranien ou afghan.</p>
+  <div class="conv">
+   <div class="card">
+    <h3>Grégorien → persan <span class="fa">میلادی به شمسی</span></h3>
+    <div class="row"><input id="g" type="date" aria-label="Date grégorienne"></div>
+    <div class="res" id="gr" aria-live="polite"></div>
+   </div>
+   <div class="card">
+    <h3>Persan → grégorien <span class="fa">شمسی به میلادی</span></h3>
+    <div class="row">
+     <input id="pd" type="number" min="1" max="31" placeholder="Jour" aria-label="Jour persan">
+     <select id="pm" aria-label="Mois persan"></select>
+     <input id="py" type="number" min="1200" max="1500" placeholder="Année" aria-label="Année persane">
+    </div>
+    <div class="res" id="pr" aria-live="polite"></div>
+   </div>
+  </div>
+  <p class="note" style="margin-top:12px">Le calendrier persan (solaire hégirien) est utilisé en Iran et en Afghanistan ; l'année commence à Norouz, à l'équinoxe de printemps. Pour un document officiel, faites toujours confirmer la date par un traducteur assermenté.</p>
+ </div>
+</section>
+
+<section class="band soft sect" id="demarches">
+ <div class="wrap">
+  <h2>Démarches courantes<span class="fa">کارهای اداری رایج</span></h2>
+  <div class="guide">
+   <div class="card"><span class="chip tq">Séjour</span><h3>Titre de séjour</h3><p>Les demandes et renouvellements se font en ligne sur le site de l'Administration numérique pour les étrangers en France (ANEF). Un conseil : anticipez, les délais peuvent être longs.</p><a class="out" href="https://administration-etrangers-en-france.interieur.gouv.fr/" rel="noopener" target="_blank">Site de l'ANEF →</a></div>
+   <div class="card"><span class="chip tq">Documents</span><h3>Traduction officielle</h3><p>Actes de naissance, de mariage ou diplômes doivent souvent être traduits par un traducteur expert agréé près une cour d'appel. Vérifiez auprès de l'administration ce qu'elle exige.</p><a class="out" href="annuaire.html#traducteurs">Traducteurs dans l'annuaire →</a></div>
+   <div class="card"><span class="chip tq">Études et travail</span><h3>Reconnaissance des diplômes</h3><p>Le centre ENIC-NARIC France, géré par France Éducation international, délivre des attestations de comparabilité pour les diplômes obtenus à l'étranger.</p><a class="out" href="https://www.france-education-international.fr/" rel="noopener" target="_blank">France Éducation international →</a></div>
+   <div class="card"><span class="chip tq">Santé</span><h3>Médecins, pharmaciens, dentistes diplômés hors UE</h3><p>L'autorisation d'exercer passe par les épreuves de vérification des connaissances organisées par le Centre national de gestion (CNG), puis un parcours de consolidation des compétences.</p><a class="out" href="https://www.cng.sante.fr/" rel="noopener" target="_blank">Site du CNG →</a></div>
+   <div class="card"><span class="chip tq">Mobilité</span><h3>Permis de conduire</h3><p>Un permis obtenu hors de l'Union européenne n'est valable en France que pour une durée limitée après l'installation. Son échange dépend des accords entre pays : vérifiez sur le site de l'ANTS.</p><a class="out" href="https://ants.gouv.fr/" rel="noopener" target="_blank">Site de l'ANTS →</a></div>
+   <div class="card"><span class="chip tq">Santé</span><h3>Assurance maladie</h3><p>L'inscription à la Sécurité sociale, la carte Vitale et le choix d'un médecin traitant se font auprès de l'Assurance maladie. Des médecins qui parlent persan figurent dans l'annuaire.</p><a class="out" href="https://www.ameli.fr/" rel="noopener" target="_blank">Site ameli.fr →</a></div>
+   <div class="card"><span class="chip tq">Argent</span><h3>Ouvrir un compte bancaire</h3><p>Toute personne résidant en France a droit à un compte bancaire. En cas de refus, la Banque de France peut désigner une banque qui sera obligée de l'ouvrir : c'est le « droit au compte ».</p><a class="out" href="https://www.banque-france.fr/" rel="noopener" target="_blank">Banque de France →</a></div>
+   <div class="card"><span class="chip tq">Langue</span><h3>Apprendre le français</h3><p>Cours municipaux, associations, universités, formations financées… Le portail officiel de l'administration recense les possibilités. Des cours sont aussi référencés dans l'annuaire.</p><a class="out" href="https://www.service-public.fr/" rel="noopener" target="_blank">Service-public.fr →</a></div>
+  </div>
+  <p class="note" style="margin-top:20px">Ces informations sont générales et peuvent évoluer : seuls les sites officiels font foi. iranien.fr ne donne pas de conseil juridique personnalisé.</p>
+ </div>
+</section>
+<footer class="tile foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+{
+ const M = ['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'];
+ const MF = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+ const pm = document.getElementById('pm');
+ pm.innerHTML = M.map((m,i) => `<option value="${i+1}">${m} – ${MF[i]}</option>`).join('');
+ let fmtP, fmtFa;
+ try { fmtP = new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'}); fmtFa = new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric',weekday:'long',timeZone:'UTC'}); } catch(e) {}
+ const parts = d => { const o = {}; for (const p of fmtP.formatToParts(d)) o[p.type] = +p.value || p.value; return {y:+o.year || +String(o.relatedYear||'').replace(/\D/g,''), m:+o.month, d:+o.day}; };
+ const g = document.getElementById('g'), gr = document.getElementById('gr');
+ const showG = () => {
+  if (!fmtP) { gr.textContent = 'Votre navigateur ne gère pas le calendrier persan.'; return; }
+  if (!g.value) { gr.textContent = ''; return; }
+  const [y,m,d] = g.value.split('-').map(Number); const dt = new Date(Date.UTC(y,m-1,d));
+  const p = parts(dt);
+  gr.innerHTML = `${p.d} ${M[p.m-1]} ${p.y}<span class="fa">${esc(fmtFa.format(dt))}</span>`;
+ };
+ g.addEventListener('input', showG);
+ const t = new Date(); g.value = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`; showG();
+ const pd = document.getElementById('pd'), py = document.getElementById('py'), pr = document.getElementById('pr');
+ const showP = () => {
+  const D = +pd.value, Mo = +pm.value, Y = +py.value;
+  if (!fmtP) { pr.textContent = 'Votre navigateur ne gère pas le calendrier persan.'; return; }
+  if (!D || !Y) { pr.textContent = ''; return; }
+  if (D < 1 || D > 31 || (Mo > 6 && D > 30) || Y < 1200 || Y > 1500) { pr.textContent = 'Date persane invalide.'; return; }
+  let dt = new Date(Date.UTC(Y + 621, 2, 21)); dt = new Date(dt.getTime() + ((Mo-1)*30.4 + D - 1) * 864e5);
+  for (let k = 0; k < 6; k++) { const p = parts(dt); const diff = ((Y-p.y)*12 + (Mo-p.m))*30 + (D-p.d); if (!diff) break; dt = new Date(dt.getTime() + diff*864e5); }
+  const p = parts(dt);
+  if (p.y !== Y || p.m !== Mo || p.d !== D) { pr.textContent = 'Cette date n’existe pas dans le calendrier persan.'; return; }
+  pr.innerHTML = esc(dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}));
+ };
+ for (const el of [pd,pm,py]) el.addEventListener('input', showP);
+ const p0 = fmtP ? parts(new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))) : null;
+ if (p0) { pd.value = p0.d; pm.value = p0.m; py.value = p0.y; showP(); }
+}
+</script>
+</body>
+</html>

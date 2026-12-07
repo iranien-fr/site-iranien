@@ -103,3 +103,7 @@ form.f{display:grid;gap:16px;max-width:680px}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font:500 13px var(--sans);direction:ltr}.stack td:empty{display:none}}
 h1 .fa,h2 .fa,h3 .fa,.sec .fa,.cat .fa,.card .fa,.brand small{text-align:left}
+
+.menu a.menu-cta{background:var(--tq);color:#fff;margin-inline-start:6px}.menu a.menu-cta span{color:#d8ecea}.menu a.menu-cta:hover,.menu a.menu-cta[aria-current]{background:var(--pom);color:#fff}
+.menu a{padding:6px 10px}
+@media(max-width:1180px) and (min-width:861px){.top .wrap{gap:8px}.brand small{display:none}.menu a{font-size:14px;padding:6px 8px}}

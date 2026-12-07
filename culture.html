@@ -42,7 +42,7 @@ td.fa{font-size:18px;color:var(--tq)}
  <div class="wrap">
   <h1>Culture persane<span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">فرهنگ ایرانی</span></h1>
   <p class="lead">Les fêtes qui rythment l'année, les poètes que l'on cite encore chaque jour, quelques mots pour commencer et des prénoms avec leur sens.</p>
-  <nav class="sub" aria-label="Rubriques"><a href="#fetes">Fêtes</a><a href="#poetes">Poètes</a><a href="#langue">Langue</a><a href="#prenoms">Prénoms</a></nav>
+  <nav class="sub" aria-label="Rubriques"><a href="#fetes">Fêtes</a><a href="#poetes">Poètes</a><a href="#musique">Musique</a><a href="#langue">Langue</a><a href="#prenoms">Prénoms</a></nav>
  </div>
 </section>
 
@@ -84,7 +84,16 @@ td.fa{font-size:18px;color:var(--tq)}
  </div>
 </section>
 
-<section class="band sect" id="langue">
+<section class="band sect" id="musique">
+ <div class="wrap">
+  <h2>La musique persane<span class="fa">موسیقی ایرانی</span></h2>
+  <p class="lead">La musique classique persane repose sur le <b>radif</b>, un répertoire de plusieurs centaines de mélodies transmis de maître à élève, organisé en sept <b>dastgâh</b> (modes) comme Shour, Homâyoun ou Mâhour. Le musicien y improvise, souvent sur des poèmes de Hafez ou de Rûmî.</p>
+  <div class="poets" style="margin-top:18px" id="instr"></div>
+  <p style="margin-top:18px">Envie d'apprendre ? <a href="annuaire.html#musique">Les cours de musique et de chant dans l'annuaire</a> · <a href="agenda.html">Les prochains concerts</a></p>
+ </div>
+</section>
+
+<section class="band soft sect" id="langue">
  <div class="wrap">
   <h2>La langue persane<span class="fa">زبان فارسی</span></h2>
   <p class="lead">Le persan se parle en Iran (fârsi), en Afghanistan (dari) et au Tadjikistan (tadjik). Il s'écrit de droite à gauche avec un alphabet de 32 lettres, dérivé de l'alphabet arabe et enrichi de quatre lettres : پ چ ژ گ.</p>
@@ -104,7 +113,7 @@ td.fa{font-size:18px;color:var(--tq)}
  </div>
 </section>
 
-<section class="band soft sect" id="prenoms">
+<section class="band sect" id="prenoms">
  <div class="wrap">
   <h2>Prénoms persans<span class="fa">نام‌های ایرانی</span></h2>
   <p class="lead">Des prénoms puisés dans la nature, la poésie et le Shâhnâmeh.</p>
@@ -133,6 +142,16 @@ td.fa{font-size:18px;color:var(--tq)}
   ['Siavash','سیاوش','g','Prince pur du Shâhnâmeh'],['Sohrab','سهراب','g','Fils de Rostam'],['Tara','تارا','f','Étoile'],
   ['Yasaman','یاسمن','f','Jasmin'],['Ziba','زیبا','f','Belle']
  ];
+
+ const I = [['Târ','تار','Luth à long manche et à double caisse en mûrier tendue de peau, l\u2019instrument roi de la musique classique.'],
+  ['Setâr','سه‌تار','Petit luth à quatre cordes au son intime, joué du bout de l\u2019index : l\u2019instrument des mystiques.'],
+  ['Santour','سنتور','Cithare trapézoïdale à 72 cordes frappées avec de fins marteaux de bois.'],
+  ['Kamântcheh','کمانچه','Vièle à pique tenue verticalement, que l\u2019on fait pivoter pour jouer.'],
+  ['Ney','نی','Flûte de roseau jouée entre les dents, chère à Rûmî : « Écoute le ney, il raconte une séparation ».'],
+  ['Tombak','تنبک','Tambour en forme de calice, taillé dans un seul bloc de bois, aux mille nuances de frappe.'],
+  ['Daf','دف','Grand tambour sur cadre garni d\u2019anneaux, au cœur des musiques kurdes et soufies.'],
+  ['Robâb','رباب','Luth court sculpté dans le mûrier, instrument national de l\u2019Afghanistan.']];
+ document.getElementById('instr').innerHTML = I.map(x => `<div class="card"><h3>${esc(x[0])} <span class="fa">${esc(x[1])}</span></h3><p>${esc(x[2])}</p></div>`).join('');
  const T = document.getElementById('pn'), F = document.getElementById('pf');
  const lab = {f:'fille',g:'garçon',m:'mixte'};
  const draw = g => { T.innerHTML = P.filter(p => !g || p[2]===g).map(p => `<tr><td><b>${esc(p[0])}</b> <span class="note">(${lab[p[2]]})</span></td><td class="fa">${esc(p[1])}</td><td>${esc(p[3])}</td></tr>`).join(''); };
