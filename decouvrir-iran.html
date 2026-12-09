@@ -216,7 +216,7 @@
   <p>Avec plus de temps, on ajoute Kerman et le désert du Lut, Tabriz au nord-ouest, ou les îles du golfe en hiver.</p>
   <p><b>Quand partir ?</b> Le printemps (avril–mai) et l'automne (octobre–novembre) sont les saisons les plus agréables. La période de Norouz, fin mars, est très animée : les Iraniens voyagent eux aussi.</p>
   <div class="warn">Cette page a une vocation culturelle. Elle ne constitue pas une incitation au voyage : la situation évolue, consultez toujours les <a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/iran/conseils-aux-voyageurs-contacts-utiles" rel="noopener" target="_blank">conseils aux voyageurs</a> avant de partir.</div>
-  <p class="source">Sites signalés « UNESCO » : inscrits au patrimoine mondial de l'UNESCO (liste officielle sur <a href="https://whc.unesco.org/fr/etatsparties/ir" rel="noopener" target="_blank">whc.unesco.org</a>). Fond de carte © OpenStreetMap et CARTO.</p>
+  <p class="source">Sites signalés « UNESCO » : inscrits au patrimoine mondial de l'UNESCO (liste officielle sur <a href="https://whc.unesco.org/fr/etatsparties/ir" rel="noopener" target="_blank">whc.unesco.org</a>). Fond de carte © OpenStreetMap.</p>
   <p>Envie d'aller plus loin ? <a href="culture.html">Culture persane</a> · <a href="cuisine.html">Cuisine persane et afghane</a></p>
  </div>
 </section>
@@ -230,10 +230,10 @@
  const el = document.getElementById('carte');
  if (window.L && el) {
   const map = L.map(el, { scrollWheelZoom: false }).setView([32.4, 53.7], 5);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-   maxZoom: 12, subdomains: 'abcd',
-   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  }).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+   maxZoom: 12,
+   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
   const pts = [];
   document.querySelectorAll('.etape').forEach(a => {
    const ll = [+a.dataset.lat, +a.dataset.lng]; pts.push(ll);
