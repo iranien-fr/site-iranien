@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iranien.fr – Persanophones de France</title>
-<meta name="claude:search" content="Site communautaire bilingue français-persan pour les persanophones de France : annuaire de professionnels, agenda culturel, culture persane et formulaire de proposition. Design inspiré de la faïence persane, turquoise et safran, avec deux arcs persans entrelacés.">
-<meta name="description" content="iranien.fr, le site des persanophones de France : annuaire des professionnels, agenda culturel (concerts, cinéma, théâtre, Norouz, Yalda) et culture persane. Indépendant et apolitique.">
-<link rel="canonical" href="https://www.iranien.fr/">
+<title>Iranien.org – La maison commune des persanophones de l’espace francophone</title>
+<meta name="claude:search" content="Site communautaire bilingue français-persan, international, pour les persanophones de l’espace francophone (France, Belgique, Suisse, Canada, Luxembourg…) : annuaire de professionnels, agenda culturel, culture persane et formulaire de proposition. Design inspiré de la faïence persane, turquoise et safran, avec deux arcs persans entrelacés.">
+<meta name="description" content="Iranien.org, la maison commune des persanophones de l’espace francophone : annuaire par pays (France, Belgique, Suisse, Canada, Luxembourg…), agenda culturel et culture persane. Indépendant et apolitique.">
+<link rel="canonical" href="https://iranien.org/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="iranien.fr">
-<meta property="og:title" content="iranien.fr – Persanophones de France">
-<meta property="og:description" content="iranien.fr, le site des persanophones de France : annuaire des professionnels, agenda culturel (concerts, cinéma, théâtre, Norouz, Yalda) et culture persane. Indépendant et apolitique.">
-<meta property="og:url" content="https://www.iranien.fr/">
-<meta property="og:image" content="https://www.iranien.fr/og.png">
+<meta property="og:site_name" content="Iranien.org">
+<meta property="og:title" content="Iranien.org – La maison commune des persanophones de l’espace francophone">
+<meta property="og:description" content="Iranien.org, la maison commune des persanophones de l’espace francophone : annuaire par pays (France, Belgique, Suisse, Canada, Luxembourg…), agenda culturel et culture persane. Indépendant et apolitique.">
+<meta property="og:url" content="https://iranien.org/">
+<meta property="og:image" content="https://iranien.org/og.png">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<!--seo:jsonld--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"iranien.fr","url":"https://www.iranien.fr/","description":"Annuaire, associations, agenda culturel et vie pratique des persanophones de France.","inLanguage":["fr","fa"]}</script><!--/seo:jsonld-->
+<!--seo:jsonld--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Iranien.org","alternateName":"La maison commune des persanophones de l’espace francophone","url":"https://iranien.org/","description":"Annuaire, associations, agenda culturel et vie pratique des persanophones de l’espace francophone : France, Belgique, Suisse, Canada, Luxembourg et autres pays.","inLanguage":["fr","fa"],"email":"contact@iranien.org","hasPart":[{"@type":"WebPage","name":"France","url":"https://iranien.org/france/"},{"@type":"WebPage","name":"Belgique","url":"https://iranien.org/belgique/"},{"@type":"WebPage","name":"Suisse","url":"https://iranien.org/suisse/"},{"@type":"WebPage","name":"Canada","url":"https://iranien.org/canada/"},{"@type":"WebPage","name":"Luxembourg","url":"https://iranien.org/luxembourg/"},{"@type":"WebPage","name":"Autres pays","url":"https://iranien.org/autres-pays/"}]}</script><!--/seo:jsonld-->
 </head>
 <body data-page="accueil">
 <header class="top" id="top"></header>
@@ -39,13 +39,13 @@
 <section class="tile band" style="padding-block:0">
  <div class="wrap hero">
   <div>
-   <h1>La maison commune des persanophones de France <span class="fa">خانهٔ مشترک فارسی‌زبانان فرانسه</span></h1>
-   <p>Trouver un médecin qui parle persan, un traducteur assermenté, une épicerie, un cours de tar. Savoir où fêter Norouz. Découvrir Hafez ou le prénom de son enfant. Tout est ici, en français et en persan.</p>
-   <form class="search" action="annuaire.html" role="search">
+   <h1>La maison commune des persanophones de l’espace francophone <span class="fa">خانهٔ مشترک فارسی‌زبانان در جهان فرانسوی‌زبان</span></h1>
+   <p>Trouver un médecin qui parle persan, un traducteur assermenté, une épicerie, un cours de tar. Savoir où fêter Norouz. Découvrir Hafez ou le prénom de son enfant. En France, en Belgique, en Suisse, au Canada, au Luxembourg et ailleurs, en français et en persan.</p>
+   <form class="search" action="/annuaire.html" role="search">
     <input name="q" type="search" placeholder="Médecin, traducteur, restaurant…" aria-label="Rechercher dans l'annuaire">
     <button class="btn" type="submit" style="background:var(--tq);color:#fff">Chercher</button>
    </form>
-   <div class="cta"><a class="btn" href="agenda.html">Voir l'agenda</a><a class="btn ghost" href="proposer.html">Inscrire mon activité</a></div>
+   <div class="cta"><a class="btn" href="#pays">Choisir votre pays</a><a class="btn ghost" href="/proposer.html">Inscrire mon activité</a></div>
   </div>
   <svg class="art" viewBox="0 0 600 460" role="img" aria-label="Deux arcs persans qui se chevauchent, un cyprès et une grenade, sous un ciel étoilé">
    <defs>
@@ -88,11 +88,19 @@
  </div>
 </section>
 
+<section class="band soft" id="pays" style="scroll-margin-top:110px">
+ <div class="wrap">
+  <h2>Choisir votre pays<span class="fa">کشور خود را انتخاب کنید</span></h2>
+  <p class="lead">Chaque pays a son espace : adresses, associations, professionnels, commerces, services et événements locaux. La langue, la littérature, l’histoire et la culture persanes restent communes à tous.</p>
+  <div class="pays-grid" id="paysgrid" style="margin-top:20px"><!--pre--><!--/pre--></div>
+ </div>
+</section>
+
 <section class="band">
  <div class="wrap">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px">
    <h2>Prochains rendez-vous<span class="fa">رویدادهای پیش رو</span></h2>
-   <a class="btn ghost" href="agenda.html">Tout l'agenda</a>
+   <a class="btn ghost" href="/agenda.html">Tout l'agenda</a>
   </div>
   <div class="evs" id="next"><!--pre--><article class="ev"><div class="evd"><b>9</b><span>déc.</span></div><div>
   <span class="chip pom">Cinéma · <span class="fa">سینما</span></span>
@@ -116,9 +124,9 @@
 <section class="band soft">
  <div class="wrap">
   <h2>L'annuaire<span class="fa">راهنمای مشاغل و خدمات فارسی‌زبان</span></h2>
-  <p class="lead">Professionnels, commerces et associations qui accueillent en persan, partout en France. Chaque fiche est relue avant d'être publiée.</p>
-  <div class="cats" id="cats" style="margin-top:20px"><!--pre--><a class="cat" href="annuaire.html#restaurants"><b>Restaurants et traiteurs</b><span class="fa">رستوران و کیترینگ</span><span class="cnt">57 adresses</span></a><a class="cat" href="annuaire.html#epiceries"><b>Épiceries et commerces</b><span class="fa">فروشگاه و خواربارفروشی</span><span class="cnt">10 adresses</span></a><a class="cat" href="annuaire.html#associations"><b>Associations</b><span class="fa">انجمن‌ها</span><span class="cnt">4 adresses</span></a><a class="cat" href="annuaire.html#ecoles"><b>Écoles et cours de persan</b><span class="fa">آموزشگاه و کلاس فارسی</span><span class="cnt">3 adresses</span></a><a class="cat" href="annuaire.html#musique"><b>Musique, chant et danse</b><span class="fa">موسیقی، آواز و رقص</span><span class="cnt">1 adresse</span></a><a class="cat" href="annuaire.html#livres"><b>Librairies et éditeurs</b><span class="fa">کتاب‌فروشی و نشر</span><span class="cnt">1 adresse</span></a><a class="cat" href="annuaire.html#sante"><b>Médecins et santé</b><span class="fa">پزشکان و درمان</span><span class="cnt">Inscriptions ouvertes</span></a><a class="cat" href="annuaire.html#avocats"><b>Avocats et juristes</b><span class="fa">وکلا و حقوق‌دانان</span><span class="cnt">Inscriptions ouvertes</span></a><!--/pre--></div>
-  <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="annuaire.html">Ouvrir l'annuaire</a><a class="btn ghost" href="associations.html">Associations professionnelles</a></p>
+  <p class="lead">Professionnels, commerces et associations qui accueillent en persan, dans tout l’espace francophone. Chaque fiche est relue avant d'être publiée.</p>
+  <div class="cats" id="cats" style="margin-top:20px"><!--pre--><a class="cat" href="/annuaire.html#restaurants"><b>Restaurants et traiteurs</b><span class="fa">رستوران و کیترینگ</span><span class="cnt">57 adresses</span></a><a class="cat" href="/annuaire.html#epiceries"><b>Épiceries et commerces</b><span class="fa">فروشگاه و خواربارفروشی</span><span class="cnt">10 adresses</span></a><a class="cat" href="/annuaire.html#associations"><b>Associations</b><span class="fa">انجمن‌ها</span><span class="cnt">4 adresses</span></a><a class="cat" href="/annuaire.html#ecoles"><b>Écoles et cours de persan</b><span class="fa">آموزشگاه و کلاس فارسی</span><span class="cnt">3 adresses</span></a><a class="cat" href="/annuaire.html#musique"><b>Musique, chant et danse</b><span class="fa">موسیقی، آواز و رقص</span><span class="cnt">1 adresse</span></a><a class="cat" href="/annuaire.html#livres"><b>Librairies et éditeurs</b><span class="fa">کتاب‌فروشی و نشر</span><span class="cnt">1 adresse</span></a><a class="cat" href="/annuaire.html#sante"><b>Médecins et santé</b><span class="fa">پزشکان و درمان</span><span class="cnt">Inscriptions ouvertes</span></a><a class="cat" href="/annuaire.html#avocats"><b>Avocats et juristes</b><span class="fa">وکلا و حقوق‌دانان</span><span class="cnt">Inscriptions ouvertes</span></a><!--/pre--></div>
+  <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="/annuaire.html">Ouvrir l'annuaire</a><a class="btn ghost" href="/associations.html">Associations professionnelles</a></p>
  </div>
 </section>
 
@@ -132,7 +140,7 @@
    <span class="chip tq">Culture · <span class="fa">فرهنگ</span></span>
    <h3>Fêtes, poètes, langue et prénoms</h3>
    <p>Norouz et le haft-sin, la nuit de Yalda, Ferdowsi, Hafez, Saadi, Rûmî, Khayyâm, l'alphabet persan et plus de quarante prénoms avec leur sens.</p>
-   <p><a href="culture.html">Découvrir la culture persane →</a></p>
+   <p><a href="/culture.html">Découvrir la culture persane →</a></p>
   </div>
   <div class="card" style="background:var(--soft)">
    <p class="poem">بنی آدم اعضای یکدیگرند<br>که در آفرینش ز یک گوهرند</p>
@@ -141,24 +149,24 @@
   <div class="card">
    <span class="chip pom">Participer · <span class="fa">مشارکت</span></span>
    <h3>Faites vivre le site</h3>
-   <p>Inscrivez gratuitement votre activité, signalez un concert, une exposition, une fête de Norouz dans votre ville, ou rejoignez l'équipe de bénévoles.</p>
-   <p><a href="proposer.html">Proposer une fiche ou un événement →</a></p>
+   <p>Inscrivez gratuitement votre activité, signalez un concert, une exposition, une fête de Norouz dans votre ville, quel que soit votre pays, ou rejoignez l'équipe de bénévoles.</p>
+   <p><a href="/proposer.html">Proposer une fiche ou un événement →</a></p>
   </div>
  </div>
 </section>
 
 <section class="band soft">
  <div class="wrap split">
-  <a class="card" href="cuisine.html" style="text-decoration:none;color:inherit">
+  <a class="card" href="/cuisine.html" style="text-decoration:none;color:inherit">
    <span class="chip">Cuisine · <span class="fa">آشپزی</span></span>
    <h3>Ghormeh sabzi, tahdig, kabuli palaw…</h3>
-   <p>Les grands classiques iraniens et afghans expliqués pas à pas, avec des ingrédients que l'on trouve en France.</p>
+   <p>Les grands classiques iraniens et afghans expliqués pas à pas, avec des ingrédients faciles à trouver près de chez vous.</p>
    <span style="color:var(--tq);font-weight:600">Voir les recettes →</span>
   </a>
-  <a class="card" href="pratique.html" style="text-decoration:none;color:inherit">
+  <a class="card" href="/pratique.html" style="text-decoration:none;color:inherit">
    <span class="chip">Vie pratique · <span class="fa">راهنمای زندگی</span></span>
    <h3>Démarches et convertisseur de dates</h3>
-   <p>Titre de séjour, diplômes, permis, santé, banque : les liens officiels. Et la conversion d'une date persane en date française.</p>
+   <p>Les liens officiels pour la vie en France, les portails administratifs de chaque pays, et la conversion d'une date persane en date du calendrier grégorien.</p>
    <span style="color:var(--tq);font-weight:600">Ouvrir le guide →</span>
   </a>
  </div>
@@ -167,8 +175,9 @@
 <section class="band tile">
  <div class="wrap" style="display:grid;gap:10px;max-width:860px;text-align:center;justify-items:center">
   <h2 style="color:#fff">Un site pour tous, sans politique ni religion<span class="fa" style="color:#f5d48a">سایتی برای همه، به دور از سیاست و مذهب</span></h2>
-  <p style="color:#dcefed;font-size:18px">iranien.fr rassemble autour de la langue et de la culture persanes : Iraniens, Afghans, Tadjiks, Français et curieux de tous horizons. Aucun contenu politique, religieux ou communautaire n'y est publié.</p>
-  <a class="btn" href="a-propos.html#charte" style="background:#d99a1e;color:#14282b">Lire la charte</a>
+  <p style="color:#dcefed;font-size:18px">Iranien.org rassemble, autour de la langue et de la culture persanes, les persanophones de toutes origines ainsi que tous ceux qui souhaitent découvrir, partager et faire vivre ce patrimoine culturel au sein de l’espace francophone.</p>
+  <p style="color:#dcefed;font-size:16px">Le site est ouvert à toutes et à tous, quels que soient la nationalité, l’origine, la religion, les convictions politiques ou la langue maternelle. Aucun contenu politique, religieux ou communautaire n'y est publié.</p>
+  <a class="btn" href="/a-propos.html#charte" style="background:#d99a1e;color:#14282b">Lire la charte</a>
  </div>
 </section>
 
@@ -179,10 +188,10 @@
 {
  const n = document.getElementById('next');
  const list = upcoming().slice(0, 3);
- n.innerHTML = list.length ? list.map(evCard).join('') : '<p>Aucun événement annoncé pour l’instant. <a href="proposer.html">Proposez le vôtre</a>.</p>';
+ n.innerHTML = list.length ? list.map(evCard).join('') : '<p>Aucun événement annoncé pour l’instant. <a href="/proposer.html">Proposez le vôtre</a>.</p>';
  const nb = id => FICHES.filter(f => f.cat === id).length;
  const cs = CATS.slice().sort((a,b) => nb(b[0]) - nb(a[0])).slice(0, 8);
- document.getElementById('cats').innerHTML = cs.map(c => `<a class="cat" href="annuaire.html#${c[0]}"><b>${esc(c[1])}</b><span class="fa">${esc(c[2])}</span><span class="cnt">${nb(c[0]) ? nb(c[0]) + ' adresse' + (nb(c[0])>1?'s':'') : 'Inscriptions ouvertes'}</span></a>`).join('');
+ document.getElementById('cats').innerHTML = cs.map(c => `<a class="cat" href="/annuaire.html#${c[0]}"><b>${esc(c[1])}</b><span class="fa">${esc(c[2])}</span><span class="cnt">${nb(c[0]) ? nb(c[0]) + ' adresse' + (nb(c[0])>1?'s':'') : 'Inscriptions ouvertes'}</span></a>`).join('');
 }
 </script>
 <script data-goatcounter="https://iranien.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

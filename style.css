@@ -107,3 +107,33 @@ h1 .fa,h2 .fa,h3 .fa,.sec .fa,.cat .fa,.card .fa,.brand small{text-align:left}
 .menu a.menu-cta{background:var(--tq);color:#fff;margin-inline-start:6px}.menu a.menu-cta span{color:#d8ecea}.menu a.menu-cta:hover,.menu a.menu-cta[aria-current]{background:var(--pom);color:#fff}
 .menu a{padding:6px 10px}
 @media(max-width:1180px) and (min-width:861px){.top .wrap{gap:8px}.brand small{display:none}.menu a{font-size:14px;padding:6px 8px}}
+
+/* sélecteur « Choisir votre pays » (en-tête) et espaces nationaux */
+.date{align-items:center}
+.date .dates{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;flex:1 1 auto}
+.pays-sel{position:relative}
+.pays-sel summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--tq);color:var(--tq);background:var(--bg);font:600 14.5px var(--sans);cursor:pointer;user-select:none}
+.pays-sel summary::-webkit-details-marker{display:none}
+.pays-sel summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-inline-start:2px}
+.pays-sel[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+.pays-sel summary b{font-weight:500;color:var(--ink)}
+.pays-sel summary:hover,.pays-sel[open] summary{background:var(--tq);color:#fff}.pays-sel summary:hover b,.pays-sel[open] summary b{color:#fff}
+.pays-pop{position:absolute;z-index:30;top:calc(100% + 8px);inset-inline-start:0;min-width:270px;display:grid;gap:2px;padding:8px;border-radius:16px;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 40px rgba(10,40,45,.18)}
+.pays-pop a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15.5px}
+.pays-pop a:first-child{border-bottom:1px dashed var(--line);border-radius:10px 10px 0 0;margin-bottom:4px;font-weight:600}
+.pays-pop a .fa{font-size:13px;color:var(--mute)}
+.pays-pop a:hover,.pays-pop a[aria-current]{background:var(--soft);color:var(--tq)}
+@media(max-width:520px){.pays-sel{width:100%}.pays-sel summary{width:100%;justify-content:center}.pays-pop{inset-inline:0;min-width:0}.date .dates{font-size:12.5px}}
+.pays-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.pays-card{display:flex;flex-direction:column;gap:2px;padding:18px 20px;border-radius:18px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px;transition:border-color .15s}
+.pays-card:hover{border-color:var(--tq);color:var(--tq)}
+.pays-card b{font:600 24px/1.1 var(--serif)}.pays-card .fa{font-size:14px;color:var(--mute);text-align:left}
+.pays-card .cnt{font-size:13.5px;color:var(--tq);margin-top:6px}.pays-card .cnt.vide{color:var(--mute)}
+.geo{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.geo label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute);flex:1 1 180px}
+.geo select{font:16px var(--sans);min-height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.geo .reset{align-self:end;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--tq);font:500 15px var(--sans);cursor:pointer}
+.fiche .geo-l{display:block;font-size:12.5px;color:var(--mute)}
+.crumb{font-size:14px;color:var(--mute)}.crumb a{color:inherit}
+.f [hidden],[hidden]{display:none!important}
+@media(max-width:520px){.brand small{font-size:11px;max-width:170px;line-height:1.35}.brand b{font-size:23px}}

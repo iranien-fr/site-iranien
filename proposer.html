@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proposer – iranien.fr</title>
+<title>Proposer – Iranien.org</title>
 <meta name="claude:search" content="Formulaires pour inscrire gratuitement une activité dans l&#x27;annuaire, annoncer un événement culturel ou devenir bénévole.">
-<meta name="description" content="Inscrivez gratuitement votre activité, annoncez un événement ou devenez bénévole sur iranien.fr.">
-<link rel="canonical" href="https://www.iranien.fr/proposer.html">
+<meta name="description" content="Inscrivez gratuitement votre activité, annoncez un événement ou devenez bénévole sur Iranien.org, dans tout l’espace francophone.">
+<link rel="canonical" href="https://iranien.org/proposer.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="iranien.fr">
-<meta property="og:title" content="Proposer – iranien.fr">
-<meta property="og:description" content="Inscrivez gratuitement votre activité, annoncez un événement ou devenez bénévole sur iranien.fr.">
-<meta property="og:url" content="https://www.iranien.fr/proposer.html">
-<meta property="og:image" content="https://www.iranien.fr/og.png">
+<meta property="og:site_name" content="Iranien.org">
+<meta property="og:title" content="Proposer – Iranien.org">
+<meta property="og:description" content="Inscrivez gratuitement votre activité, annoncez un événement ou devenez bénévole sur Iranien.org, dans tout l’espace francophone.">
+<meta property="og:url" content="https://iranien.org/proposer.html">
+<meta property="og:image" content="https://iranien.org/og.png">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
 <section class="band">
  <div class="wrap" style="max-width:820px">
   <h1>Proposer <span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">ثبت رایگان اطلاعات</span></h1>
-  <p class="lead">L'inscription est gratuite. Chaque proposition est relue par un bénévole avant publication, en général sous une semaine.</p>
+  <p class="lead">L'inscription est gratuite, quel que soit votre pays : France, Belgique, Suisse, Canada, Luxembourg ou ailleurs. Chaque proposition est relue par un bénévole avant publication, en général sous une semaine.</p>
   <nav class="tabs"><a href="#fiche">Inscrire mon activité</a><a href="#association">Référencer une association pro</a><a href="#evenement">Annoncer un événement</a><a href="#benevole">Devenir bénévole</a></nav>
 
   <div class="blk" id="fiche">
@@ -37,13 +37,16 @@
    <form class="f" data-mail="Nouvelle fiche annuaire">
     <div class="two"><label>Nom ou raison sociale *<input name="Nom" required autocomplete="organization"></label>
     <label>Catégorie *<select name="Catégorie" id="catsel" required></select></label></div>
+    <div class="two"><label>Pays *<select name="Pays" data-pays required></select></label>
+    <label hidden data-autre>Préciser le pays *<input name="Autre pays"></label>
+    <label><span data-region>Région, province ou canton</span><input name="Région / province / canton"></label></div>
     <div class="two"><label>Ville et code postal *<input name="Ville" required></label>
-    <label>Langues parlées<input name="Langues" placeholder="persan, français, dari…"></label></div>
+    <label>Langues parlées<input name="Langues" placeholder="persan, français, dari, tadjik…"></label></div>
     <div class="two"><label>Téléphone<input name="Téléphone" type="tel" autocomplete="tel"></label>
     <label>E-mail *<input name="E-mail" type="email" required autocomplete="email"></label></div>
     <label>Site web ou réseau social<input name="Site" type="url" placeholder="https://"></label>
     <label>Présentation (5 lignes maximum)<textarea name="Présentation"></textarea></label>
-    <label class="chk"><input type="checkbox" required name="Charte" value="acceptée"> J'ai lu la <a href="a-propos.html#charte">charte de neutralité</a> et j'accepte que ces informations soient publiées sur iranien.fr.</label>
+    <label class="chk"><input type="checkbox" required name="Charte" value="acceptée"> J'ai lu la <a href="/a-propos.html#charte">charte de neutralité</a> et j'accepte que ces informations soient publiées sur Iranien.org.</label>
     <button class="btn" type="submit">Envoyer ma fiche</button>
     <div class="ok" hidden></div>
    </form>
@@ -54,11 +57,14 @@
    <form class="f" data-mail="Association professionnelle">
     <label>Nom de l'association *<input name="Nom" required></label>
     <div class="two"><label>Domaine *<select name="Domaine" id="prosel" required></select></label>
-    <label>Ville du siège *<input name="Ville" required></label></div>
+    <label>Pays *<select name="Pays" data-pays required></select></label>
+    <label hidden data-autre>Préciser le pays *<input name="Autre pays"></label></div>
+    <div class="two"><label>Ville du siège *<input name="Ville" required></label>
+    <label><span data-region>Région, province ou canton</span><input name="Région / province / canton"></label></div>
     <div class="two"><label>Site web ou réseau social<input name="Site" type="url" placeholder="https://"></label>
     <label>E-mail de contact *<input name="E-mail" type="email" required></label></div>
     <label>Objet et activités (5 lignes maximum)<textarea name="Présentation"></textarea></label>
-    <label class="chk"><input type="checkbox" required name="Charte" value="acceptée"> L'association est déclarée en France, n'a pas d'objet politique ou religieux et respecte la <a href="a-propos.html#charte">charte de neutralité</a>.</label>
+    <label class="chk"><input type="checkbox" required name="Charte" value="acceptée"> L'association est déclarée dans son pays d'activité, n'a pas d'objet politique ou religieux et respecte la <a href="/a-propos.html#charte">charte de neutralité</a>.</label>
     <button class="btn" type="submit">Envoyer</button>
     <div class="ok" hidden></div>
    </form>
@@ -70,6 +76,9 @@
     <label>Titre de l'événement *<input name="Nom" required></label>
     <div class="two"><label>Type *<select name="Type" required><option>Concert</option><option>Cinéma</option><option>Théâtre</option><option>Exposition</option><option>Conférence</option><option>Livre</option><option>Fête</option><option>Autre</option></select></label>
     <label>Date(s) et horaire *<input name="Date" required placeholder="ex. samedi 20 mars, 19 h"></label></div>
+    <div class="two"><label>Pays *<select name="Pays" data-pays required></select></label>
+    <label hidden data-autre>Préciser le pays *<input name="Autre pays"></label>
+    <label>Ville *<input name="Ville" required></label></div>
     <label>Lieu et adresse *<input name="Lieu" required></label>
     <label>Lien vers la billetterie ou l'organisateur<input name="Lien" type="url" placeholder="https://"></label>
     <label>Description<textarea name="Description"></textarea></label>
@@ -81,16 +90,17 @@
 
   <div class="blk" id="benevole">
    <h2>Devenir bénévole<span class="fa">همکاری داوطلبانه</span></h2>
-   <p>Une heure par mois suffit : relire des fiches, repérer des événements dans votre ville, traduire quelques textes entre le français et le persan.</p>
+   <p>Une heure par mois suffit : relire des fiches, repérer des événements dans votre ville ou votre pays, traduire quelques textes entre le français et le persan.</p>
    <form class="f" data-mail="Bénévolat">
-    <div class="two"><label>Nom *<input name="Nom" required autocomplete="name"></label><label>Ville<input name="Ville"></label></div>
+    <div class="two"><label>Nom *<input name="Nom" required autocomplete="name"></label><label>Pays<select name="Pays" data-pays></select></label></div>
+    <div class="two"><label hidden data-autre>Préciser le pays<input name="Autre pays"></label><label>Ville<input name="Ville"></label></div>
     <label>E-mail *<input name="E-mail" type="email" required autocomplete="email"></label>
     <label>Ce que vous aimeriez faire<textarea name="Message"></textarea></label>
     <button class="btn" type="submit">Je me propose</button>
     <div class="ok" hidden></div>
    </form>
   </div>
-  <p class="note">Les données envoyées servent uniquement à publier votre fiche ou votre événement et à vous recontacter. Vous pouvez demander leur modification ou leur suppression à tout moment à contact@iranien.fr.</p>
+  <p class="note">Les données envoyées servent uniquement à publier votre fiche ou votre événement et à vous recontacter. Vous pouvez demander leur modification ou leur suppression à tout moment à <a href="mailto:contact@iranien.org">contact@iranien.org</a>. Voir la <a href="/a-propos.html#confidentialite">politique de confidentialité</a>.</p>
  </div>
 </section>
 <footer class="tile foot" id="foot"></footer>

@@ -1,11 +1,12 @@
 /*
- * Pré-rendu SEO de iranien.fr
+ * Pré-rendu SEO d'Iranien.org
  * ---------------------------------------------------------------
  * Les listes (annuaire, associations, agenda, accueil) sont construites
  * en JavaScript à partir de data.js. Ce script ouvre chaque page dans un
  * navigateur, récupère le HTML produit et l'écrit en dur dans la page,
  * pour que Google et les aperçus de partage le lisent sans exécuter de JS.
  * Il ajoute aussi les données structurées (JSON-LD) et met à jour le sitemap.
+ * Il génère d'abord les pages par ville (villes.js) et les espaces nationaux (pays.js).
  *
  * À relancer après chaque modification de data.js :
  *    node outils/prerender.js
@@ -15,12 +16,12 @@ const fs = require('fs'), path = require('path'), http = require('http'), vm = r
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://www.iranien.fr';
+const SITE = 'https://iranien.org';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /* Conteneurs remplis par le JS de chaque page */
 const TARGETS = {
-  'index.html': ['next', 'cats'],
+  'index.html': ['next', 'paysgrid', 'cats'],
   'annuaire.html': ['dir'],
   'associations.html': ['dir'],
   'agenda.html': ['filters', 'list'],
@@ -47,36 +48,38 @@ function setJsonLd(html, obj) {
 }
 
 /* Données de data.js, lues hors navigateur pour le JSON-LD */
-const sandbox = { window: {} };
+const sandbox = {}; sandbox.window = sandbox;
 vm.runInNewContext(read('data.js'), sandbox);
-const D = sandbox.window;
+const D = sandbox;
+const iso = x => { const p = D.paysDe(x); return p && !p.autres ? p.code : undefined; };
 
 const splitVille = v => { const m = String(v || '').match(/^(\d{5})\s+(.+)$/); return m ? { postalCode: m[1], addressLocality: m[2] } : { addressLocality: v || undefined }; };
 
 function jsonLdFor(file) {
   const page = `${SITE}/${file === 'index.html' ? '' : file}`;
   if (file === 'index.html') return {
-    '@context': 'https://schema.org', '@type': 'WebSite', name: 'iranien.fr', url: SITE + '/',
-    description: 'Annuaire, associations, agenda culturel et vie pratique des persanophones de France.',
-    inLanguage: ['fr', 'fa'],
+    '@context': 'https://schema.org', '@type': 'WebSite', name: 'Iranien.org', alternateName: 'La maison commune des persanophones de l’espace francophone', url: SITE + '/',
+    description: 'Annuaire, associations, agenda culturel et vie pratique des persanophones de l’espace francophone : France, Belgique, Suisse, Canada, Luxembourg et autres pays.',
+    inLanguage: ['fr', 'fa'], email: 'contact@iranien.org',
+    hasPart: D.PAYS.map(p => ({ '@type': 'WebPage', name: p.nom, url: `${SITE}/${p.slug}/` })),
   };
   if (file === 'associations.html') return {
-    '@context': 'https://schema.org', '@type': 'ItemList', name: 'Associations professionnelles persanophones en France', url: page,
+    '@context': 'https://schema.org', '@type': 'ItemList', name: 'Associations professionnelles persanophones dans l’espace francophone', url: page,
     itemListElement: D.ASSOS.map((a, i) => {
       const m = String(a.ville || '').match(/^(.*?),\s*(\d{5})\s+(.+)$/);
       return { '@type': 'ListItem', position: i + 1, item: {
         '@type': 'Organization', name: a.nom, url: a.web || undefined, description: a.texte || undefined,
-        address: m ? { '@type': 'PostalAddress', streetAddress: m[1], postalCode: m[2], addressLocality: m[3], addressCountry: 'FR' }
-                   : { '@type': 'PostalAddress', addressLocality: a.ville, addressCountry: 'FR' },
+        address: m ? { '@type': 'PostalAddress', streetAddress: m[1], postalCode: m[2], addressLocality: m[3], addressRegion: a.region || undefined, addressCountry: iso(a) }
+                   : { '@type': 'PostalAddress', addressLocality: a.ville, addressRegion: a.region || undefined, addressCountry: iso(a) },
       } };
     }),
   };
   if (file === 'agenda.html') {
     const t = TODAY;
     /* Seuls les événements avec un vrai lieu (pas les fêtes « en famille » ni les sorties nationales) */
-    const evs = D.EVENTS.filter(e => (e.fin || e.d) >= t && !['Fête', 'Cinéma'].includes(e.type));
+    const evs = D.EVENTS.filter(e => (e.fin || e.d) >= t && e.pays && !['Fête', 'Cinéma'].includes(e.type));
     return {
-      '@context': 'https://schema.org', '@type': 'ItemList', name: 'Agenda culturel persan en France', url: page,
+      '@context': 'https://schema.org', '@type': 'ItemList', name: 'Agenda culturel persan dans l’espace francophone', url: page,
       itemListElement: evs.map((e, i) => {
         const [lieu, ...reste] = e.lieu.split(',');
         return { '@type': 'ListItem', position: i + 1, item: {
@@ -84,17 +87,19 @@ function jsonLdFor(file) {
           name: e.titre.replace(/\s+/g, ' ').trim(), startDate: e.d, endDate: e.fin || undefined,
           description: e.texte, url: /^https?:/.test(e.lien || '') ? e.lien : page,
           eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-          location: { '@type': 'Place', name: lieu.trim(), address: { '@type': 'PostalAddress', streetAddress: reste.join(',').trim() || undefined, addressLocality: (e.lieu.match(/Paris|Foix/) || [lieu.trim()])[0], addressCountry: 'FR' } },
+          location: { '@type': 'Place', name: lieu.trim(), address: { '@type': 'PostalAddress', streetAddress: reste.join(',').trim() || undefined, addressLocality: (e.lieu.match(/Paris|Foix/) || [lieu.trim()])[0], addressCountry: iso(e) } },
         } };
       }),
     };
   }
   if (file === 'annuaire.html') return {
-    '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Annuaire des professionnels persanophones en France', url: page, inLanguage: 'fr',
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Annuaire international des professionnels persanophones', url: page, inLanguage: 'fr',
+    spatialCoverage: D.PAYS.filter(p => !p.autres).map(p => ({ '@type': 'Country', name: p.nom })),
   };
 }
 
 require('./villes.js'); /* pages par ville, avant le pré-rendu */
+require('./pays.js');   /* espaces nationaux /france/, /belgique/… */
 (async () => {
   /* Petit serveur local pour charger les pages telles quelles */
   const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };

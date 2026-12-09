@@ -1,12 +1,12 @@
 /*
- * Pages par ville de iranien.fr (adresses-iraniennes-<ville>.html)
+ * Pages par ville d'Iranien.org (adresses-iraniennes-<ville>.html), dans l'espace France
  * Générées à partir de data.js : fiches de l'annuaire et événements de l'agenda.
  * Lancé automatiquement par outils/prerender.js ; peut aussi se lancer seul :
  *    node outils/villes.js
  */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://www.iranien.fr';
+const SITE = 'https://iranien.org';
 
 /* Villes publiées : on ne crée une page que là où il y a assez d'adresses */
 const VILLES = [
@@ -33,24 +33,24 @@ const today = new Date().toISOString().slice(0, 10);
 function fiche(f) {
   return `<div class="fiche"><b>${esc(f.nom)}</b><span class="cui">${esc(f.cuisine || '')}</span>${esc([f.adresse, f.ville].filter(Boolean).join(', '))}${f.langues ? ' · ' + esc(f.langues) : ''}`
     + `${f.tel ? `<br><a href="tel:${esc(f.tel.replace(/\s/g, ''))}">${esc(f.tel)}</a>` : ''}${f.web ? `<br><a href="${esc(f.web)}" rel="noopener" target="_blank">Site web</a>` : ''}`
-    + `${f.verif === false ? `<span class="nv">Fiche non vérifiée par l'établissement · <a href="mailto:contact@iranien.fr?subject=${encodeURIComponent('Fiche ' + f.nom + ' – ' + f.ville)}">corriger ou retirer</a></span>` : ''}</div>`;
+    + `${f.verif === false ? `<span class="nv">Fiche non vérifiée par l'établissement · <a href="mailto:contact@iranien.org?subject=${encodeURIComponent('Fiche ' + f.nom + ' – ' + f.ville)}">corriger ou retirer</a></span>` : ''}</div>`;
 }
 
 function page(v) {
-  const fs_ = D.FICHES.filter(f => v.match.test(f.ville || ''));
+  const fs_ = D.FICHES.filter(f => (D.paysDe(f) || {}).code === 'FR' && v.match.test(f.ville || ''));
   const cats = D.CATS.map(c => [c, fs_.filter(f => f.cat === c[0])]).filter(([, l]) => l.length);
-  const evs = D.upcoming().filter(e => v.match.test(e.lieu || ''));
+  const evs = D.upcoming().filter(e => (D.paysDe(e) || {}).code === 'FR' && v.match.test(e.lieu || ''));
   const autres = VILLES.filter(x => x !== v).map(x => `<a href="${file(x)}">${x.nom}</a>`).join('');
-  const titre = `Adresses iraniennes à ${v.nom} : restaurants, épiceries, associations – iranien.fr`;
+  const titre = `Adresses iraniennes à ${v.nom} : restaurants, épiceries, associations – Iranien.org`;
   const noms = cats.map(([c]) => c[1].toLowerCase()).slice(0, 3).join(', ');
-  const desc = `${fs_.length} adresses persanophones à ${v.nom} : ${noms}. Annuaire gratuit et indépendant des Iraniens, Afghans et persanophones de France.`;
+  const desc = `${fs_.length} adresses persanophones à ${v.nom} : ${noms}. Annuaire gratuit, indépendant et apolitique des persanophones de toutes origines.`;
   const url = `${SITE}/${file(v)}`;
   const ld = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Adresses iraniennes et persanophones à ${v.nom}`, url, inLanguage: 'fr',
-    about: { '@type': 'City', name: v.nom },
+    about: { '@type': 'City', name: v.nom, containedInPlace: { '@type': 'Country', name: 'France' } },
     breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Annuaire', item: SITE + '/annuaire.html' },
+      { '@type': 'ListItem', position: 1, name: 'Accueil international', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'France', item: SITE + '/france/' },
       { '@type': 'ListItem', position: 3, name: v.nom, item: url }] },
   };
   return `<!DOCTYPE html>
@@ -62,7 +62,7 @@ function page(v) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="iranien.fr">
+<meta property="og:site_name" content="Iranien.org">
 <meta property="og:title" content="${esc(titre)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
@@ -73,7 +73,7 @@ function page(v) {
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
-<body data-page="annuaire">
+<body data-page="annuaire" data-pays="FR">
 <header class="top" id="top"></header>
 <style>
 .dir{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:26px}
@@ -87,18 +87,18 @@ function page(v) {
 </style>
 <section class="band soft">
  <div class="wrap">
-  <p class="crumb"><a href="index.html">Accueil</a> › <a href="annuaire.html">Annuaire</a> › ${esc(v.nom)}</p>
+  <p class="crumb"><a href="/">Accueil international</a> › <a href="/france/">France</a> › ${esc(v.nom)}</p>
   <h1>Adresses iraniennes à ${esc(v.nom)} <span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">نشانی‌های فارسی‌زبانان در ${v.fa}</span></h1>
   <p class="lead">${v.intro}</p>
   <p class="cnt">${fs_.length} adresse${fs_.length > 1 ? 's' : ''} · mise à jour le ${new Date(today).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
   <div class="dir">
 ${cats.map(([c, l]) => `   <section class="sec${l.length > 6 ? ' wide' : ''}" id="${c[0]}"><h2>${esc(c[1])} à ${esc(v.nom)}</h2><div class="fa">${esc(c[2])}</div><p class="cnt">${l.length} adresse${l.length > 1 ? 's' : ''}</p>${l.map(fiche).join('')}</section>`).join('\n')}
   </div>
-${evs.length ? `  <h2 style="margin-top:34px">Prochains rendez-vous à ${esc(v.nom)}</h2>\n  <div class="evs">${evs.map(D.evCard).join('')}</div>\n  <p><a href="agenda.html">Tout l'agenda culturel →</a></p>` : ''}
+${evs.length ? `  <h2 style="margin-top:34px">Prochains rendez-vous à ${esc(v.nom)}</h2>\n  <div class="evs">${evs.map(D.evCard).join('')}</div>\n  <p><a href="/agenda.html?pays=france">Tout l'agenda culturel en France →</a></p>` : ''}
   <h2 style="margin-top:34px">Vous connaissez une adresse à ${esc(v.nom)} ?</h2>
-  <p>Restaurant, commerce, professionnel, professeur ou association où l'on parle persan : l'inscription est gratuite. <a class="btn" href="proposer.html#fiche">Proposer une adresse</a></p>
+  <p>Restaurant, commerce, professionnel, professeur ou association où l'on parle persan : l'inscription est gratuite. <a class="btn" href="/proposer.html?pays=france#fiche">Proposer une adresse</a></p>
   <h2 style="margin-top:34px">Les autres villes</h2>
-  <div class="villes">${autres}<a href="annuaire.html">Toute la France</a></div>
+  <div class="villes">${autres}<a href="/france/">Toute la France</a><a href="/">Autres pays</a></div>
  </div>
 </section>
 <footer class="tile foot" id="foot"></footer>
@@ -115,7 +115,7 @@ function main() {
   /* bloc de liens « Par ville » dans l'annuaire (HTML en dur, hors zone remplie par le JS) */
   const a = path.join(ROOT, 'annuaire.html');
   let s = fs.readFileSync(a, 'utf8');
-  const bloc = `<!--villes--><p class="villes-annu" style="margin-top:18px"><b>Par ville :</b> ${VILLES.map(v => `<a href="${file(v)}">${v.nom}</a>`).join(' · ')}</p><!--/villes-->`;
+  const bloc = `<!--villes--><p class="villes-annu" style="margin-top:18px"><b>Pages ville :</b> ${VILLES.map(v => `<a href="${file(v)}">${v.nom}</a>`).join(' · ')}</p><!--/villes-->`;
   s = /<!--villes-->[\s\S]*?<!--\/villes-->/.test(s) ? s.replace(/<!--villes-->[\s\S]*?<!--\/villes-->/, bloc) : s.replace('<div class="dir" id="dir">', bloc + '\n  <div class="dir" id="dir">');
   fs.writeFileSync(a, s);
   /* sitemap */
