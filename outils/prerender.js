@@ -94,6 +94,7 @@ function jsonLdFor(file) {
   };
 }
 
+require('./villes.js'); /* pages par ville, avant le pré-rendu */
 (async () => {
   /* Petit serveur local pour charger les pages telles quelles */
   const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
