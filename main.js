@@ -22,7 +22,7 @@ if (foot) foot.innerHTML = `<div class="wrap">
  <div><a class="brand" href="index.html" style="color:#fff">${LOGO}<span><b>iranien.fr</b><small style="color:#cfe5e2">خانهٔ فارسی‌زبانان فرانسه</small></span></a>
  <p style="margin-top:14px">Le site des persanophones de France et de toutes celles et ceux qui aiment la culture persane. Indépendant, apolitique et non confessionnel.</p>
  <p class="fa">سایت فارسی‌زبانان فرانسه و همهٔ دوستداران فرهنگ ایرانی. مستقل، غیرسیاسی و غیرمذهبی.</p></div>
- <div><h4>Explorer</h4><ul>${NAV.map(n=>`<li><a href="${n[0]}">${n[1]}</a></li>`).join('')}<li><a href="proposer.html">Proposer une fiche ou un événement</a></li></ul></div>
+ <div><h4>Explorer</h4><ul>${NAV.map(n=>`<li><a href="${n[0]}">${n[1]}</a></li>`).join('')}<li><a href="decouvrir-iran.html">Découvrir l'Iran</a></li><li><a href="proposer.html">Proposer une fiche ou un événement</a></li></ul></div>
  <div><h4>Par ville</h4><ul>${[['paris','Paris'],['lyon','Lyon'],['strasbourg','Strasbourg'],['nantes','Nantes'],['marseille','Marseille'],['nice','Nice']].map(v=>`<li><a href="adresses-iraniennes-${v[0]}.html">${v[1]}</a></li>`).join('')}</ul></div>
  <div><h4>Contact</h4><p><a href="mailto:contact@iranien.fr">contact@iranien.fr</a></p><p>Une question, une correction, une idée ? Écrivez-nous.</p></div>
  <div class="legal"><span>© ${new Date().getFullYear()} iranien.fr</span><span><a href="a-propos.html#charte">Charte de neutralité</a> · <a href="a-propos.html#mentions">Mentions légales</a></span></div></div>`;

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Découvrir l'Iran : carte, villes et sites à visiter (Ispahan, Chiraz, Persépolis…) – iranien.fr</title>
+<meta name="description" content="Carte de l'Iran et grandes étapes du voyage : Téhéran, Kashan, Ispahan, Yazd, Persépolis, Chiraz, Kerman, Tabriz, Mashhad, la Caspienne et le golfe Persique. Ce qu'il faut y voir.">
+<link rel="canonical" href="https://www.iranien.fr/decouvrir-iran.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iranien.fr">
+<meta property="og:title" content="Découvrir l'Iran : carte, villes et sites à visiter – iranien.fr">
+<meta property="og:description" content="Téhéran, Ispahan, Chiraz, Persépolis, Yazd, Tabriz, Mashhad… les grandes étapes de l'Iran et ce qu'on peut y découvrir.">
+<meta property="og:url" content="https://www.iranien.fr/decouvrir-iran.html">
+<meta property="og:image" content="https://www.iranien.fr/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body data-page="culture">
+<header class="top" id="top"></header>
+<style>
+.sub{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sub a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.sub a:hover{color:var(--tq);border-color:var(--tq)}
+.warn{margin-top:20px;border-left:4px solid var(--pom);background:var(--bg);border-radius:12px;padding:14px 18px;font-size:15.5px}
+#carte{height:min(70vh,520px);border-radius:18px;border:1px solid var(--line);margin-top:22px;z-index:0}
+.leaflet-popup-content{font:15px/1.45 var(--sans)}.leaflet-popup-content b{font-size:16px}
+.etapes{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:22px}
+.etape{scroll-margin-top:110px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.etape h3{margin:0;font-size:1.6rem}.etape .fa{color:var(--tq);font-size:17px}
+.etape .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--saf);margin:6px 0 4px}
+.etape ul{padding-left:20px;margin:8px 0 0}.etape li{margin:4px 0}
+.etape .carte-lien{font-size:14px;background:none;border:0;padding:0;color:var(--tq);cursor:pointer;text-decoration:underline;font-family:inherit;margin-top:8px}
+.unesco{font-size:12.5px;font-weight:600;color:var(--tq);border:1px solid var(--tq);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.circuit{counter-reset:c;list-style:none;padding:0;display:grid;gap:10px;margin-top:16px}
+.circuit li{counter-increment:c;position:relative;padding:12px 16px 12px 56px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.circuit li::before{content:counter(c);position:absolute;left:14px;top:11px;width:30px;height:30px;border-radius:50%;background:var(--tq);color:#fff;display:grid;place-items:center;font-weight:600}
+.source{font-size:13.5px;color:var(--mute);margin-top:22px}
+</style>
+
+<section class="band soft">
+ <div class="wrap">
+  <p style="font-size:14px;color:var(--mute)"><a href="index.html" style="color:inherit">Accueil</a> › <a href="culture.html" style="color:inherit">Culture</a> › Découvrir l'Iran</p>
+  <h1>Découvrir l'Iran <span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">ایران‌گردی</span></h1>
+  <p class="lead">Des palais de Téhéran aux jardins de Chiraz, des coupoles d'Ispahan aux tours du vent de Yazd : les grandes étapes de l'Iran, sur une carte, avec ce que chacune a de particulier. Pour préparer un retour aux sources, faire découvrir le pays à ses enfants ou simplement rêver.</p>
+  <nav class="sub" aria-label="Étapes"><a href="#carte-iran">Carte</a><a href="#teheran">Téhéran</a><a href="#kashan">Kashan</a><a href="#ispahan">Ispahan</a><a href="#yazd">Yazd</a><a href="#persepolis">Persépolis</a><a href="#chiraz">Chiraz</a><a href="#kerman">Kerman et Bam</a><a href="#tabriz">Tabriz</a><a href="#mashhad">Mashhad</a><a href="#caspienne">Caspienne</a><a href="#golfe">Golfe Persique</a><a href="#circuit">Circuit classique</a></nav>
+  <div class="warn"><strong>Avant tout projet de voyage</strong> : le ministère français de l'Europe et des Affaires étrangères déconseille formellement aux ressortissants français de se rendre en Iran. Consultez ses <a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/iran/conseils-aux-voyageurs-contacts-utiles" rel="noopener" target="_blank">conseils aux voyageurs</a>, régulièrement mis à jour, et ceux de votre pays de nationalité si vous en avez une autre.</div>
+ </div>
+</section>
+
+<section class="band" id="carte-iran">
+ <div class="wrap">
+  <h2>La carte <span class="fa">نقشه</span></h2>
+  <p>Cliquez sur un point pour voir l'étape, puis sur « Lire la suite » pour en savoir plus.</p>
+  <div id="carte" role="region" aria-label="Carte des grandes étapes de l'Iran"></div>
+ </div>
+</section>
+
+<section class="band soft">
+ <div class="wrap">
+  <h2>Les grandes étapes <span class="fa">شهرها و دیدنی‌ها</span></h2>
+  <div class="etapes">
+
+   <article class="etape" id="teheran" data-lat="35.6892" data-lng="51.3890" data-resume="La capitale, entre palais qajars, musées et montagnes de l'Alborz.">
+    <h3>Téhéran</h3><div class="fa">تهران</div>
+    <span class="tag">La capitale, au pied de l'Alborz</span>
+    <p>Mégapole de plus de huit millions d'habitants, capitale depuis la fin du XVIII<sup>e</sup> siècle. Moins monumentale qu'Ispahan, elle concentre les grands musées du pays.</p>
+    <ul>
+     <li><b>Palais du Golestan</b>, résidence des Qajars, ses miroirs et ses faïences <span class="unesco">UNESCO</span></li>
+     <li><b>Musée national d'Iran</b> : de la préhistoire à l'époque islamique</li>
+     <li><b>Grand Bazar</b> et ses kilomètres d'allées couvertes</li>
+     <li><b>Tour Azadi</b>, symbole de la ville</li>
+     <li><b>Darband</b> et <b>Tochal</b> : promenades et cafés dans la montagne, au nord de la ville</li>
+    </ul>
+   </article>
+
+   <article class="etape" id="kashan" data-lat="33.9850" data-lng="51.4100" data-resume="Maisons de marchands, jardin de Fin et village rouge d'Abyaneh.">
+    <h3>Kashan</h3><div class="fa">کاشان</div>
+    <span class="tag">Les maisons de marchands et l'eau de rose</span>
+    <p>Ville d'oasis au bord du désert, réputée pour ses demeures du XIX<sup>e</sup> siècle et, au printemps, pour la récolte des roses de Qamsar.</p>
+    <ul>
+     <li><b>Jardin de Fin</b>, l'un des plus anciens jardins persans <span class="unesco">UNESCO</span></li>
+     <li><b>Maisons Tabatabaei et Boroujerdi</b> : cours, miroirs et stucs</li>
+     <li><b>Hammam du sultan Amir Ahmad</b></li>
+     <li>À une heure : <b>Abyaneh</b>, village aux maisons d'argile rouge</li>
+    </ul>
+   </article>
+
+   <article class="etape" id="ispahan" data-lat="32.6546" data-lng="51.6680" data-resume="« Ispahan, moitié du monde » : la place royale, ses mosquées et ses ponts.">
+    <h3>Ispahan</h3><div class="fa">اصفهان</div>
+    <span class="tag">« Ispahan, moitié du monde »</span>
+    <p>Capitale des Safavides au XVII<sup>e</sup> siècle, c'est la ville des coupoles de faïence bleue, des jardins et des ponts sur le Zayandeh Roud.</p>
+    <ul>
+     <li><b>Place Naghsh-e Jahan</b>, l'une des plus grandes places du monde <span class="unesco">UNESCO</span></li>
+     <li>Sur la place : <b>mosquée de l'Imam</b> (ancienne mosquée du Shah), <b>mosquée du cheikh Lotfollah</b>, <b>palais Ali Qapu</b> et l'entrée du bazar</li>
+     <li><b>Mosquée du Vendredi (Masjed-e Jameh)</b>, mille ans d'architecture <span class="unesco">UNESCO</span></li>
+     <li><b>Palais Chehel Sotoun</b>, « aux quarante colonnes », et ses fresques</li>
+     <li><b>Ponts Si-o-Se Pol et Khadjou</b></li>
+     <li><b>Quartier arménien de la Nouvelle-Djolfa</b> et la cathédrale de Vank</li>
+    </ul>
+   </article>
+
+   <article class="etape" id="yazd" data-lat="31.8974" data-lng="54.3569" data-resume="Ville de terre crue du désert, tours du vent et tradition zoroastrienne.">
+    <h3>Yazd</h3><div class="fa">یزد</div>
+    <span class="tag">La ville de terre au cœur du désert</span>
+    <p>L'une des plus anciennes villes habitées du pays, bâtie en briques crues, ventilée par ses <i>badgirs</i> (tours du vent) et alimentée par ses <i>qanats</i>, galeries d'eau souterraines.</p>
+    <ul>
+     <li><b>Vieille ville</b> et ses ruelles couvertes <span class="unesco">UNESCO</span></li>
+     <li><b>Mosquée du Vendredi</b> et ses deux minarets parmi les plus hauts d'Iran</li>
+     <li><b>Jardin de Dowlat Abad</b> et son badgir géant <span class="unesco">UNESCO</span></li>
+     <li><b>Temple du feu</b> et <b>tours du silence</b>, témoins de la tradition zoroastrienne</li>
+     <li><b>Musée de l'eau</b>, pour comprendre les qanats</li>
+    </ul>
+   </article>
+
+   <article class="etape" id="persepolis" data-lat="29.9355" data-lng="52.8916" data-resume="La cité royale des Achéménides, Naghsh-e Rostam et Pasargades.">
+    <h3>Persépolis et Pasargades</h3><div class="fa">تخت جمشید و پاسارگاد</div>
+    <span class="tag">L'empire achéménide</span>
+    <p>À une heure de Chiraz, les vestiges de la capitale de cérémonie fondée par Darius I<sup>er</sup> vers 518 av. J.-C., et le tombeau de Cyrus le Grand.</p>
+    <ul>
+     <li><b>Persépolis</b> : la porte des Nations, l'escalier de l'Apadana et ses bas-reliefs des peuples de l'empire <span class="unesco">UNESCO</span></li>
+     <li><b>Naghsh-e Rostam</b> : tombeaux rupestres des rois achéménides et bas-reliefs sassanides</li>
+     <li><b>Pasargades</b> : le tombeau de Cyrus le Grand, première capitale de l'empire <span class="unesco">UNESCO</span></li>
+    </ul>
+   </article>
+
+   <article class="etape" id="chiraz" data-lat="29.5918" data-lng="52.5837" data-resume="La ville des poètes Hafez et Saadi, des roses et des jardins.">
+    <h3>Chiraz</h3><div class="fa">شیراز</div>
+    <span class="tag">Poètes, roses et jardins</span>
+    <p>Ville de la poésie et des jardins, capitale de la dynastie Zand au XVIII<sup>e</sup> siècle. On y vient lire Hafez sur sa tombe.</p>
+    <ul>
+     <li><b>Tombeaux de Hafez et de Saadi</b>, lieux de promenade et de récitation</li>
+     <li><b>Jardin d'Eram</b> <span class="unesco">UNESCO</span></li>
+     <li><b>Mosquée Nasir-ol-Molk</b>, dite « mosquée rose », et ses vitraux au soleil du matin</li>
+     <li><b>Citadelle de Karim Khan</b> et <b>bazar Vakil</b></li>
+     <li><b>Sanctuaire Shah Cheragh</b> et ses mosaïques de miroirs</li>
+    </ul>
+   </article>
+
+   <article class="etape" id="kerman" data-lat="30.2839" data-lng="57.0834" data-resume="Bazar, jardin de Shazdeh, citadelle de Bam et désert du Lut.">
+    <h3>Kerman et Bam</h3><div class="fa">کرمان و بم</div>
+    <span class="tag">Aux portes du désert du Lut</span>
+    <p>Ville de bazar et de tapis, point de départ vers le désert et vers Bam.</p>
+    <ul>
+     <li><b>Ensemble Ganjali Khan</b> : place, hammam et bazar</li>
+     <li><b>Jardin de Shazdeh</b> à Mahan, en terrasses au milieu du désert <span class="unesco">UNESCO</span></li>
+     <li><b>Citadelle de Bam</b>, grande cité de terre crue, restaurée après le séisme de 2003 <span class="unesco">UNESCO</span></li>
+     <li><b>Désert du Lut</b> et ses <i>kalouts</i>, formations sculptées par le vent <span class="unesco">UNESCO</span></li>
+    </ul>
+   </article>
+
+   <article class="etape" id="tabriz" data-lat="38.0800" data-lng="46.2919" data-resume="Le grand bazar historique, la Mosquée bleue et le village de Kandovan.">
+    <h3>Tabriz</h3><div class="fa">تبریز</div>
+    <span class="tag">Le grand bazar du nord-ouest</span>
+    <p>Capitale de l'Azerbaïdjan iranien, carrefour de la route de la soie et grande ville du tapis.</p>
+    <ul>
+     <li><b>Bazar historique</b>, l'un des plus grands bazars couverts du monde <span class="unesco">UNESCO</span></li>
+     <li><b>Mosquée bleue</b> et ses faïences du XV<sup>e</sup> siècle</li>
+     <li><b>Parc El Goli</b> et son pavillon sur l'eau</li>
+     <li>Aux environs : <b>Kandovan</b>, village troglodyte, et les <b>monastères arméniens</b> de Saint-Thaddée et Saint-Stépanos <span class="unesco">UNESCO</span></li>
+    </ul>
+   </article>
+
+   <article class="etape" id="mashhad" data-lat="36.2970" data-lng="59.6062" data-resume="Grand lieu de pèlerinage et tombeau de Ferdowsi à Tous.">
+    <h3>Mashhad</h3><div class="fa">مشهد</div>
+    <span class="tag">Le Khorassan, terre de Ferdowsi</span>
+    <p>Deuxième ville du pays et premier lieu de pèlerinage d'Iran, autour du sanctuaire de l'imam Reza. C'est aussi la porte du Khorassan, la région des poètes.</p>
+    <ul>
+     <li><b>Sanctuaire de l'imam Reza</b>, immense ensemble de cours et de coupoles</li>
+     <li><b>Tous</b> : le mausolée de Ferdowsi, auteur du <i>Livre des rois</i> (Shâhnâmeh)</li>
+     <li><b>Nichapour</b> : les tombeaux d'Omar Khayyam et d'Attar</li>
+     <li>Safran, épine-vinette et pistaches des marchés du Khorassan</li>
+    </ul>
+   </article>
+
+   <article class="etape" id="caspienne" data-lat="37.1530" data-lng="48.9870" data-resume="Rizières, forêts hyrcaniennes et village en terrasses de Masouleh.">
+    <h3>La Caspienne</h3><div class="fa">شمال</div>
+    <span class="tag">Le « nord » vert des Iraniens</span>
+    <p>Entre la mer Caspienne et la chaîne de l'Alborz, un autre Iran : humide, vert, couvert de rizières et de forêts. Le lieu de vacances préféré des Téhéranais.</p>
+    <ul>
+     <li><b>Masouleh</b>, village en terrasses où les toits servent de rues</li>
+     <li><b>Forêts hyrcaniennes</b>, forêts reliques millénaires <span class="unesco">UNESCO</span></li>
+     <li><b>Rasht</b> et la cuisine du Guilan, réputée dans tout le pays</li>
+    </ul>
+   </article>
+
+   <article class="etape" id="golfe" data-lat="26.9580" data-lng="56.2700" data-resume="Les îles de Qeshm et d'Hormuz, entre géoparc et sables colorés.">
+    <h3>Le golfe Persique</h3><div class="fa">خلیج فارس</div>
+    <span class="tag">Îles, mangroves et terres colorées</span>
+    <p>Au sud, un climat chaud presque toute l'année, à visiter de préférence en hiver.</p>
+    <ul>
+     <li><b>Île de Qeshm</b> : géoparc, vallée des étoiles, forêts de mangroves</li>
+     <li><b>Île d'Hormuz</b> : plages et montagnes aux sables rouges, ocre et violets</li>
+     <li><b>Bandar Abbas</b> et ses marchés</li>
+    </ul>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section class="band" id="circuit">
+ <div class="wrap" style="max-width:860px">
+  <h2>Le circuit classique <span class="fa">مسیر کلاسیک</span></h2>
+  <p>Le parcours que proposent la plupart des agences, du nord au sud, en deux semaines environ :</p>
+  <ol class="circuit">
+   <li><b>Téhéran</b> : musées et palais (2 jours)</li>
+   <li><b>Kashan</b> et le village d'Abyaneh (1 à 2 jours)</li>
+   <li><b>Ispahan</b> : la place royale, les mosquées et les ponts (3 jours)</li>
+   <li><b>Yazd</b> et le désert (2 jours)</li>
+   <li><b>Pasargades</b> et <b>Persépolis</b>, en route vers le sud (1 jour)</li>
+   <li><b>Chiraz</b> : poètes et jardins (2 jours)</li>
+  </ol>
+  <p>Avec plus de temps, on ajoute Kerman et le désert du Lut, Tabriz au nord-ouest, ou les îles du golfe en hiver.</p>
+  <p><b>Quand partir ?</b> Le printemps (avril–mai) et l'automne (octobre–novembre) sont les saisons les plus agréables. La période de Norouz, fin mars, est très animée : les Iraniens voyagent eux aussi.</p>
+  <div class="warn">Cette page a une vocation culturelle. Elle ne constitue pas une incitation au voyage : la situation évolue, consultez toujours les <a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/iran/conseils-aux-voyageurs-contacts-utiles" rel="noopener" target="_blank">conseils aux voyageurs</a> avant de partir.</div>
+  <p class="source">Sites signalés « UNESCO » : inscrits au patrimoine mondial de l'UNESCO (liste officielle sur <a href="https://whc.unesco.org/fr/etatsparties/ir" rel="noopener" target="_blank">whc.unesco.org</a>). Fond de carte © OpenStreetMap et CARTO.</p>
+  <p>Envie d'aller plus loin ? <a href="culture.html">Culture persane</a> · <a href="cuisine.html">Cuisine persane et afghane</a></p>
+ </div>
+</section>
+
+<footer class="tile foot" id="foot"></footer>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+{
+ const el = document.getElementById('carte');
+ if (window.L && el) {
+  const map = L.map(el, { scrollWheelZoom: false }).setView([32.4, 53.7], 5);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+   maxZoom: 12, subdomains: 'abcd',
+   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+  const pts = [];
+  document.querySelectorAll('.etape').forEach(a => {
+   const ll = [+a.dataset.lat, +a.dataset.lng]; pts.push(ll);
+   const nom = a.querySelector('h3').textContent, fa = a.querySelector('.fa').textContent;
+   const m = L.circleMarker(ll, { radius: 9, color: '#fff', weight: 2, fillColor: '#0d6c73', fillOpacity: 1 }).addTo(map);
+   m.bindPopup(`<b>${esc(nom)}</b> <span style="font-family:var(--fa);color:#0d6c73">${esc(fa)}</span><br>${esc(a.dataset.resume)}<br><a href="#${a.id}">Lire la suite →</a>`);
+   m.bindTooltip(nom, { direction: 'top', offset: [0, -8] });
+   const b = document.createElement('button'); b.type = 'button'; b.className = 'carte-lien'; b.textContent = 'Voir sur la carte';
+   b.onclick = () => { document.getElementById('carte-iran').scrollIntoView({ behavior: 'smooth' }); map.flyTo(ll, 8); m.openPopup(); };
+   a.appendChild(b);
+  });
+  map.fitBounds(pts, { padding: [30, 30] });
+ } else if (el) {
+  el.innerHTML = '<p style="padding:20px">La carte n\'a pas pu être chargée.</p>';
+ }
+}
+</script>
+<script data-goatcounter="https://iranien.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
