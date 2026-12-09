@@ -38,6 +38,10 @@
 .circuit{counter-reset:c;list-style:none;padding:0;display:grid;gap:10px;margin-top:16px}
 .circuit li{counter-increment:c;position:relative;padding:12px 16px 12px 56px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
 .circuit li::before{content:counter(c);position:absolute;left:14px;top:11px;width:30px;height:30px;border-radius:50%;background:var(--tq);color:#fff;display:grid;place-items:center;font-weight:600}
+.photo{margin:-20px -22px 14px;overflow:hidden;border-radius:18px 18px 0 0;background:var(--soft)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.photo figcaption{font-size:11.5px;color:var(--mute);padding:6px 22px 0;line-height:1.35}.photo figcaption a{color:inherit}
+.sante{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));margin-top:18px}.sante ul{padding-left:18px;margin:6px 0 0}.sante li{margin:5px 0;font-size:15px}.sante h3{font-size:21px;margin:6px 0 0}
 .source{font-size:13.5px;color:var(--mute);margin-top:22px}
 </style>
 
@@ -46,7 +50,7 @@
   <p style="font-size:14px;color:var(--mute)"><a href="index.html" style="color:inherit">Accueil</a> › <a href="culture.html" style="color:inherit">Culture</a> › Découvrir l'Iran</p>
   <h1>Découvrir l'Iran <span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">ایران‌گردی</span></h1>
   <p class="lead">Des palais de Téhéran aux jardins de Chiraz, des coupoles d'Ispahan aux tours du vent de Yazd : les grandes étapes de l'Iran, sur une carte, avec ce que chacune a de particulier. Pour préparer un retour aux sources, faire découvrir le pays à ses enfants ou simplement rêver.</p>
-  <nav class="sub" aria-label="Étapes"><a href="#carte-iran">Carte</a><a href="#teheran">Téhéran</a><a href="#kashan">Kashan</a><a href="#ispahan">Ispahan</a><a href="#yazd">Yazd</a><a href="#persepolis">Persépolis</a><a href="#chiraz">Chiraz</a><a href="#kerman">Kerman et Bam</a><a href="#tabriz">Tabriz</a><a href="#mashhad">Mashhad</a><a href="#caspienne">Caspienne</a><a href="#golfe">Golfe Persique</a><a href="#circuit">Circuit classique</a></nav>
+  <nav class="sub" aria-label="Étapes"><a href="#carte-iran">Carte</a><a href="#sante-voyage">Santé du voyageur</a><a href="#teheran">Téhéran</a><a href="#kashan">Kashan</a><a href="#ispahan">Ispahan</a><a href="#yazd">Yazd</a><a href="#persepolis">Persépolis</a><a href="#chiraz">Chiraz</a><a href="#kerman">Kerman et Bam</a><a href="#tabriz">Tabriz</a><a href="#mashhad">Mashhad</a><a href="#caspienne">Caspienne</a><a href="#golfe">Golfe Persique</a><a href="#circuit">Circuit classique</a></nav>
   <div class="warn" id="conseils-voyage"><strong>Avant tout projet de voyage</strong> : les autorités de la France, de la Belgique, de la Suisse, du Canada et du Luxembourg déconseillent actuellement de se rendre en Iran. Consultez les conseils aux voyageurs du pays dont vous avez la nationalité, régulièrement mis à jour, et ceux de votre autre pays de nationalité si vous en avez plusieurs :
    <span class="cv-liens"><a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/iran/dernieres-minutes-et-alertes" rel="noopener" target="_blank" data-pays="FR">France</a> · <a href="https://diplomatie.belgium.be/fr/pays/iran/voyager-en-iran-conseils-aux-voyageurs/derniere-mise-jour-iran" rel="noopener" target="_blank" data-pays="BE">Belgique</a> · <a href="https://www.eda.admin.ch/fr/conseils-pour-les-voyages-iran" rel="noopener" target="_blank" data-pays="CH">Suisse</a> · <a href="https://voyage.gc.ca/destinations/iran" rel="noopener" target="_blank" data-pays="CA">Canada</a> · <a href="https://gouvernement.lu/fr/actualites/toutes_actualites.gouv2024_maee+fr+actualites+communiques+2026+26-avis-voyage-moyen-orient.html" rel="noopener" target="_blank" data-pays="LU">Luxembourg</a></span></div>
  </div>
@@ -66,6 +70,7 @@
   <div class="etapes">
 
    <article class="etape" id="teheran" data-lat="35.6892" data-lng="51.3890" data-resume="La capitale, entre palais qajars, musées et montagnes de l'Alborz.">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Azadi_Tower%2C_Tehran.jpg/960px-Azadi_Tower%2C_Tehran.jpg" alt="La tour Azadi à Téhéran" loading="lazy" decoding="async" width="960" height="600"><figcaption>La tour Azadi à Téhéran. Photo : Bernard Gagnon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Azadi_Tower,_Tehran.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Téhéran</h3><div class="fa">تهران</div>
     <span class="tag">La capitale, au pied de l'Alborz</span>
     <p>Mégapole de plus de huit millions d'habitants, capitale depuis la fin du XVIII<sup>e</sup> siècle. Moins monumentale qu'Ispahan, elle concentre les grands musées du pays.</p>
@@ -79,6 +84,7 @@
    </article>
 
    <article class="etape" id="kashan" data-lat="33.9850" data-lng="51.4100" data-resume="Maisons de marchands, jardin de Fin et village rouge d'Abyaneh.">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Tab%C4%81tab%C4%81ei_House%2C_Kashan_01.jpg/960px-Tab%C4%81tab%C4%81ei_House%2C_Kashan_01.jpg" alt="La cour de la maison Tabatabaei à Kashan" loading="lazy" decoding="async" width="960" height="600"><figcaption>La cour de la maison Tabatabaei à Kashan. Photo : Bernard Gagnon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tab%C4%81tab%C4%81ei_House,_Kashan_01.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Kashan</h3><div class="fa">کاشان</div>
     <span class="tag">Les maisons de marchands et l'eau de rose</span>
     <p>Ville d'oasis au bord du désert, réputée pour ses demeures du XIX<sup>e</sup> siècle et, au printemps, pour la récolte des roses de Qamsar.</p>
@@ -91,6 +97,7 @@
    </article>
 
    <article class="etape" id="ispahan" data-lat="32.6546" data-lng="51.6680" data-resume="« Ispahan, moitié du monde » : la place royale, ses mosquées et ses ponts.">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Naqsh-e_Jahan_Square%2C_Isfahan_01.jpg/960px-Naqsh-e_Jahan_Square%2C_Isfahan_01.jpg" alt="La place Naqsh-e Jahan à Ispahan" loading="lazy" decoding="async" width="960" height="600"><figcaption>La place Naqsh-e Jahan à Ispahan. Photo : Bernard Gagnon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Naqsh-e_Jahan_Square,_Isfahan_01.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Ispahan</h3><div class="fa">اصفهان</div>
     <span class="tag">« Ispahan, moitié du monde »</span>
     <p>Capitale des Safavides au XVII<sup>e</sup> siècle, c'est la ville des coupoles de faïence bleue, des jardins et des ponts sur le Zayandeh Roud.</p>
@@ -105,6 +112,7 @@
    </article>
 
    <article class="etape" id="yazd" data-lat="31.8974" data-lng="54.3569" data-resume="Ville de terre crue du désert, tours du vent et tradition zoroastrienne.">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Shish_Badgiri%2C_Yazd%2C_Ir%C3%A1n%2C_2016-09-21%2C_DD_01.jpg/960px-Shish_Badgiri%2C_Yazd%2C_Ir%C3%A1n%2C_2016-09-21%2C_DD_01.jpg" alt="Les tours du vent de Yazd" loading="lazy" decoding="async" width="960" height="600"><figcaption>Les tours du vent de Yazd. Photo : Diego Delso, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Shish_Badgiri,_Yazd,_Ir%C3%A1n,_2016-09-21,_DD_01.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Yazd</h3><div class="fa">یزد</div>
     <span class="tag">La ville de terre au cœur du désert</span>
     <p>L'une des plus anciennes villes habitées du pays, bâtie en briques crues, ventilée par ses <i>badgirs</i> (tours du vent) et alimentée par ses <i>qanats</i>, galeries d'eau souterraines.</p>
@@ -118,6 +126,7 @@
    </article>
 
    <article class="etape" id="persepolis" data-lat="29.9355" data-lng="52.8916" data-resume="La cité royale des Achéménides, Naghsh-e Rostam et Pasargades.">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Persepolis_%E2%80%93_Gate_of_All_Nations_02.jpg/960px-Persepolis_%E2%80%93_Gate_of_All_Nations_02.jpg" alt="La porte de toutes les nations à Persépolis" loading="lazy" decoding="async" width="960" height="600"><figcaption>La porte de toutes les nations à Persépolis. Photo : Skot, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Persepolis_%E2%80%93_Gate_of_All_Nations_02.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Persépolis et Pasargades</h3><div class="fa">تخت جمشید و پاسارگاد</div>
     <span class="tag">L'empire achéménide</span>
     <p>À une heure de Chiraz, les vestiges de la capitale de cérémonie fondée par Darius I<sup>er</sup> vers 518 av. J.-C., et le tombeau de Cyrus le Grand.</p>
@@ -129,6 +138,7 @@
    </article>
 
    <article class="etape" id="chiraz" data-lat="29.5918" data-lng="52.5837" data-resume="La ville des poètes Hafez et Saadi, des roses et des jardins.">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Mezquita_de_Nasirolmolk%2C_Shiraz%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_57-59_HDR.jpg/960px-Mezquita_de_Nasirolmolk%2C_Shiraz%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_57-59_HDR.jpg" alt="Les vitraux de la mosquée Nasir-ol-Molk à Chiraz" loading="lazy" decoding="async" width="960" height="600"><figcaption>Les vitraux de la mosquée Nasir-ol-Molk à Chiraz. Photo : Diego Delso, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Mezquita_de_Nasirolmolk,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_57-59_HDR.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Chiraz</h3><div class="fa">شیراز</div>
     <span class="tag">Poètes, roses et jardins</span>
     <p>Ville de la poésie et des jardins, capitale de la dynastie Zand au XVIII<sup>e</sup> siècle. On y vient lire Hafez sur sa tombe.</p>
@@ -142,6 +152,7 @@
    </article>
 
    <article class="etape" id="kerman" data-lat="30.2839" data-lng="57.0834" data-resume="Bazar, jardin de Shazdeh, citadelle de Bam et désert du Lut.">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Fortaleza_de_Bam%2C_Ir%C3%A1n%2C_2016-09-23%2C_DD_04.jpg/960px-Fortaleza_de_Bam%2C_Ir%C3%A1n%2C_2016-09-23%2C_DD_04.jpg" alt="La citadelle de Bam" loading="lazy" decoding="async" width="960" height="600"><figcaption>La citadelle de Bam. Photo : Diego Delso, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Fortaleza_de_Bam,_Ir%C3%A1n,_2016-09-23,_DD_04.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Kerman et Bam</h3><div class="fa">کرمان و بم</div>
     <span class="tag">Aux portes du désert du Lut</span>
     <p>Ville de bazar et de tapis, point de départ vers le désert et vers Bam.</p>
@@ -154,6 +165,7 @@
    </article>
 
    <article class="etape" id="tabriz" data-lat="38.0800" data-lng="46.2919" data-resume="Le grand bazar historique, la Mosquée bleue et le village de Kandovan.">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Beautiful_architecture_tabriz_bazaar_-_Colorful.jpg/960px-Beautiful_architecture_tabriz_bazaar_-_Colorful.jpg" alt="Les voûtes du grand bazar de Tabriz" loading="lazy" decoding="async" width="960" height="600"><figcaption>Les voûtes du grand bazar de Tabriz. Photo : Aminlakestani, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Beautiful_architecture_tabriz_bazaar_-_Colorful.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Tabriz</h3><div class="fa">تبریز</div>
     <span class="tag">Le grand bazar du nord-ouest</span>
     <p>Capitale de l'Azerbaïdjan iranien, carrefour de la route de la soie et grande ville du tapis.</p>
@@ -166,6 +178,7 @@
    </article>
 
    <article class="etape" id="mashhad" data-lat="36.2970" data-lng="59.6062" data-resume="Grand lieu de pèlerinage et tombeau de Ferdowsi à Tous.">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Tomb_of_Ferdowsi_Tus%2C_Iran.jpg/960px-Tomb_of_Ferdowsi_Tus%2C_Iran.jpg" alt="Le tombeau de Ferdowsi à Tous" loading="lazy" decoding="async" width="960" height="600"><figcaption>Le tombeau de Ferdowsi à Tous. Photo : Arashk rp2, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tomb_of_Ferdowsi_Tus,_Iran.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Mashhad</h3><div class="fa">مشهد</div>
     <span class="tag">Le Khorassan, terre de Ferdowsi</span>
     <p>Deuxième ville du pays et premier lieu de pèlerinage d'Iran, autour du sanctuaire de l'imam Reza. C'est aussi la porte du Khorassan, la région des poètes.</p>
@@ -178,6 +191,7 @@
    </article>
 
    <article class="etape" id="caspienne" data-lat="37.1530" data-lng="48.9870" data-resume="Rizières, forêts hyrcaniennes et village en terrasses de Masouleh.">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Masuleh_Village.jpg/960px-Masuleh_Village.jpg" alt="Le village en terrasses de Masouleh" loading="lazy" decoding="async" width="960" height="600"><figcaption>Le village en terrasses de Masouleh. Photo : Mojtaba Matboyi, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Masuleh_Village.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>La Caspienne</h3><div class="fa">شمال</div>
     <span class="tag">Le « nord » vert des Iraniens</span>
     <p>Entre la mer Caspienne et la chaîne de l'Alborz, un autre Iran : humide, vert, couvert de rizières et de forêts. Le lieu de vacances préféré des Téhéranais.</p>
@@ -189,6 +203,7 @@
    </article>
 
    <article class="etape" id="golfe" data-lat="26.9580" data-lng="56.2700" data-resume="Les îles de Qeshm et d'Hormuz, entre géoparc et sables colorés.">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Khezr_Beach%2C_Hormoz_Island%2C_Persian_Gulf%2C_Iran%2C_02-09-2008.jpg/960px-Khezr_Beach%2C_Hormoz_Island%2C_Persian_Gulf%2C_Iran%2C_02-09-2008.jpg" alt="La plage de Khezr sur l’île d’Hormuz" loading="lazy" decoding="async" width="960" height="600"><figcaption>La plage de Khezr sur l’île d’Hormuz. Photo : Hamed Saber, <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener license" target="_blank">CC BY-SA 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Khezr_Beach,_Hormoz_Island,_Persian_Gulf,_Iran,_02-09-2008.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Le golfe Persique</h3><div class="fa">خلیج فارس</div>
     <span class="tag">Îles, mangroves et terres colorées</span>
     <p>Au sud, un climat chaud presque toute l'année, à visiter de préférence en hiver.</p>
@@ -200,6 +215,39 @@
    </article>
 
   </div>
+ </div>
+</section>
+
+<section class="band soft" id="sante-voyage" style="scroll-margin-top:110px">
+ <div class="wrap" style="max-width:960px">
+  <h2>Santé du voyageur en Iran <span class="fa">سلامت مسافر در ایران</span></h2>
+  <p class="lead">Repères tirés de la fiche santé officielle de France Diplomatie sur l’Iran (mise à jour du 15 septembre 2026). Ils ne remplacent pas une consultation de médecine des voyages, à prévoir plusieurs semaines avant le départ.</p>
+  <div class="sante">
+   <div class="card"><span class="chip tq">Avant le départ</span><h3>Consultation et assurance</h3><ul>
+    <li>Voir son médecin traitant ou un centre de vaccinations internationales, et éventuellement son dentiste.</li>
+    <li>Souscrire une assurance ou une assistance couvrant les soins, l’hospitalisation et le rapatriement sanitaire : ces frais ne sont jamais pris en charge par l’ambassade.</li></ul></div>
+   <div class="card"><span class="chip tq">Vaccinations</span><h3>Recommandées</h3><ul>
+    <li>Être à jour de son calendrier vaccinal : diphtérie, tétanos, poliomyélite, coqueluche, rougeole.</li>
+    <li>Selon la durée et les conditions du séjour : hépatite A et fièvre typhoïde.</li>
+    <li>Hépatite B pour les séjours fréquents ou prolongés.</li>
+    <li>La fiche officielle ne mentionne pas de vaccination obligatoire, mais les exigences d’entrée peuvent évoluer : vérifiez-les avant de partir.</li></ul></div>
+   <div class="card"><span class="chip tq">Médicaments</span><h3>Trousse personnelle</h3><ul>
+    <li>Emporter les traitements habituels en quantité suffisante, dans leur emballage d’origine, avec une ordonnance rédigée en DCI.</li>
+    <li>Vérifier que chaque médicament est autorisé en Iran.</li>
+    <li>Des pénuries de médicaments importés et des contrefaçons sont signalées : ne jamais acheter de médicaments dans la rue.</li></ul></div>
+   <div class="card"><span class="chip pom">Zones à risque</span><h3>Selon les régions</h3><ul>
+    <li><b>Paludisme</b> : transmission saisonnière, de mars à novembre, dans les zones rurales de l’Hormozgan (golfe Persique) et de la province de Kerman, et dans le sud du Sistan-Baloutchistan. Protection contre les piqûres et, selon l’avis médical, traitement préventif.</li>
+    <li><b>Leishmaniose</b> : présente dans le sud du pays ; ni vaccin ni traitement préventif, d’où la protection contre les piqûres nocturnes.</li>
+    <li><b>Choléra</b> : poussées en été, surtout autour de Téhéran, Qom, Ispahan et au Sistan-Baloutchistan ; hygiène de l’eau et des aliments.</li>
+    <li><b>Pollution de l’air</b> : très élevée à Téhéran et dans plusieurs grandes villes, à prendre en compte pour les personnes asthmatiques, cardiaques, âgées, les enfants et les femmes enceintes.</li>
+    <li><b>Autres</b> : éviter le contact avec les dromadaires (coronavirus MERS) et avec les oiseaux sauvages et volailles, notamment près de la Caspienne (grippe aviaire).</li></ul></div>
+   <div class="card"><span class="chip tq">Sur place</span><h3>Hygiène et soins</h3><ul>
+    <li>Se laver souvent les mains, boire de l’eau en bouteille, bien cuire les aliments, peler les fruits.</li>
+    <li>Le corps médical est jugé de bonne qualité ; en cas de problème sérieux, contacter son ambassade.</li>
+    <li>Fièvre pendant le séjour ou dans les semaines qui suivent le retour : consulter rapidement en précisant le voyage.</li></ul></div>
+  </div>
+  <p style="margin-top:20px"><b>Fiches santé officielles :</b> <a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/iran/conseils-aux-voyageurs-sante" rel="noopener" target="_blank">France</a> · <a href="https://diplomatie.belgium.be/fr/pays/iran" rel="noopener" target="_blank">Belgique (rubrique « Santé et hygiène »)</a> · <a href="https://www.eda.admin.ch/fr/conseils-pour-les-voyages-iran" rel="noopener" target="_blank">Suisse</a> · <a href="https://voyage.gc.ca/destinations/iran" rel="noopener" target="_blank">Canada (section « Santé »)</a></p>
+  <p class="note">Ces informations générales ne constituent pas un avis médical personnalisé et peuvent évoluer : seule la fiche officielle à jour fait foi.</p>
  </div>
 </section>
 
