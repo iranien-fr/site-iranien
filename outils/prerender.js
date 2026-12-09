@@ -135,4 +135,19 @@ require('./pays.js');   /* espaces nationaux /france/, /belgique/… */
   }
   write('sitemap.xml', sm);
   console.log('✓ sitemap.xml');
+
+  /* Version des fichiers communs (?v=…) : évite qu'un navigateur garde une ancienne copie de data.js après une mise à jour */
+  const crypto = require('crypto');
+  const ver = f => crypto.createHash('md5').update(read(f)).digest('hex').slice(0, 8);
+  const V = { 'data.js': ver('data.js'), 'main.js': ver('main.js'), 'style.css': ver('style.css') };
+  const pages = [];
+  (function walk(d) { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
+    if (e.name.startsWith('.') || ['node_modules', 'outils', 'fonts'].includes(e.name)) continue;
+    const r = path.join(d, e.name); if (e.isDirectory()) walk(r); else if (r.endsWith('.html')) pages.push(r); } })('');
+  for (const f of pages) {
+    let h = read(f);
+    for (const [n, v] of Object.entries(V)) h = h.replace(new RegExp(`((?:src|href)="/?${n.replace('.', '\\.')})(?:\\?v=[0-9a-f]+)?"`, 'g'), `$1?v=${v}"`);
+    write(f, h);
+  }
+  console.log('✓ versions', V);
 })();
