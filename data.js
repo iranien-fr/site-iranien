@@ -138,6 +138,24 @@ window.FICHES = [
  {"cat": "restaurants", "nom": "Nokta", "cuisine": "Cuisine kurde et iranienne", "adresse": "", "ville": "Montpellier", "region": "Occitanie", "pays": "FR", "web": "", "verif": false},
  {"cat": "restaurants", "nom": "La Fabrique", "cuisine": "Cuisine iranienne et kurde", "adresse": "11 rue du Pont-des-Morts", "ville": "57000 Metz", "region": "Grand Est", "pays": "FR", "web": "", "verif": false, "tel": "09 52 70 45 20"},
  {"cat": "restaurants", "nom": "Au Graoully Persan", "cuisine": "Cuisine iranienne", "adresse": "", "ville": "Metz", "region": "Grand Est", "pays": "FR", "web": "", "verif": false},
+ /* Belgique, Suisse, Canada, Luxembourg : référencés par l’équipe à partir de sources publiques (déc. 2026), non encore confirmés */
+ {"cat": "restaurants", "nom": "Kookoo", "cuisine": "Café iranien (quartier Janson)", "adresse": "", "ville": "1060 Saint-Gilles", "region": "Région de Bruxelles-Capitale", "pays": "BE", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Ispahan", "cuisine": "Cuisine iranienne", "adresse": "1434 chaussée de Wavre", "ville": "1160 Auderghem", "region": "Région de Bruxelles-Capitale", "pays": "BE", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Isfahan", "cuisine": "Cuisine persane", "adresse": "190 avenue De Fré", "ville": "1180 Uccle", "region": "Région de Bruxelles-Capitale", "pays": "BE", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Restaurant Tehran", "cuisine": "Cuisine iranienne", "adresse": "56 rue de Monthoux", "ville": "1201 Genève", "region": "Genève", "pays": "CH", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Tehran Lake", "cuisine": "Cuisine iranienne", "adresse": "18 rue des Pâquis", "ville": "1201 Genève", "region": "Genève", "pays": "CH", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Pasargades", "cuisine": "Cuisine persane", "adresse": "14 rue du Roveray", "ville": "1207 Genève", "region": "Genève", "pays": "CH", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Hafez, saveurs de la Perse", "cuisine": "Cuisine iranienne", "adresse": "", "ville": "Genève", "region": "Genève", "pays": "CH", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Byblos Le Petit Café", "cuisine": "Cuisine iranienne, ouvert depuis 1989", "adresse": "1499 avenue Laurier Est", "ville": "Montréal", "region": "Québec", "pays": "CA", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Khorasan Kabab", "cuisine": "Cuisine iranienne, grillades au charbon", "adresse": "5625 rue Sherbrooke Ouest", "ville": "Montréal", "region": "Québec", "pays": "CA", "web": "", "verif": false, "tel": "514 488-9191"},
+ {"cat": "restaurants", "nom": "BOUS Persian Cuisine", "cuisine": "Cuisine persane", "adresse": "1310 rue Sherbrooke Ouest", "ville": "Montréal", "region": "Québec", "pays": "CA", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Khyber Pass", "cuisine": "Cuisine afghane", "adresse": "506 avenue Duluth Est", "ville": "Montréal", "region": "Québec", "pays": "CA", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Restaurant Persépolis", "cuisine": "Cuisine iranienne, grillades au charbon", "adresse": "", "ville": "Sherbrooke", "region": "Québec", "pays": "CA", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Persian Foodbox Hamilius", "cuisine": "Cuisine iranienne (ragoûts, riz au safran)", "adresse": "21 rue Aldringen", "ville": "L-1118 Luxembourg", "region": "Canton de Luxembourg", "pays": "LU", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Restaurant Tehran", "cuisine": "Cuisine iranienne", "adresse": "24 avenue Monterey", "ville": "L-2163 Luxembourg", "region": "Canton de Luxembourg", "pays": "LU", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Rice House", "cuisine": "Cuisine persane (riz et ragoûts)", "adresse": "10 rue du Fort Bourbon", "ville": "L-1249 Luxembourg", "region": "Canton de Luxembourg", "pays": "LU", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Toranj", "cuisine": "Cuisine iranienne, grillades au charbon", "adresse": "321 route d’Arlon", "ville": "L-8011 Strassen", "region": "Canton de Luxembourg", "pays": "LU", "web": "", "verif": false, "tel": "+352 621 156 338"},
+ {"cat": "restaurants", "nom": "Shiraz Food", "cuisine": "Cuisine persane", "adresse": "1A rue Saint-Nicolas", "ville": "L-4636 Differdange", "region": "Canton d’Esch-sur-Alzette", "pays": "LU", "web": "", "verif": false},
 ];
 
 window.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
