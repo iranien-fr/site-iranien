@@ -37,12 +37,15 @@ td.fa{font-size:18px;color:var(--tq)}
 .pf{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
 .pf button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
 .pf button[aria-pressed=true]{background:var(--tq);color:#fff;border-color:var(--tq)}
+.lutte{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:18px;align-items:start}.lutte p{margin:0 0 12px}.lutte-img{display:grid;gap:16px}
+.photo{margin:0;border-radius:16px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}.photo img{display:block;width:100%;height:auto}.photo figcaption{font-size:11.5px;color:var(--mute);padding:6px 12px 8px;line-height:1.35}.photo figcaption a{color:inherit}
+@media(max-width:820px){.lutte{grid-template-columns:1fr}}
 </style>
 <section class="band soft">
  <div class="wrap">
   <h1>Culture persane <span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">فرهنگ ایرانی</span></h1>
   <p class="lead">Les fêtes qui rythment l'année, les poètes que l'on cite encore chaque jour, quelques mots pour commencer et des prénoms avec leur sens.</p>
-  <nav class="sub" aria-label="Rubriques"><a href="#fetes">Fêtes</a><a href="#poetes">Poètes</a><a href="#musique">Musique</a><a href="#langue">Langue</a><a href="#prenoms">Prénoms</a><a href="decouvrir-iran.html">Découvrir l'Iran →</a></nav>
+  <nav class="sub" aria-label="Rubriques"><a href="#fetes">Fêtes</a><a href="#poetes">Poètes</a><a href="#musique">Musique</a><a href="#lutte">Lutte</a><a href="#langue">Langue</a><a href="#prenoms">Prénoms</a><a href="decouvrir-iran.html">Découvrir l'Iran →</a></nav>
  </div>
 </section>
 
@@ -93,7 +96,25 @@ td.fa{font-size:18px;color:var(--tq)}
  </div>
 </section>
 
-<section class="band soft sect" id="langue">
+<section class="band soft sect" id="lutte">
+ <div class="wrap">
+  <h2>La lutte, sport national<span class="fa">کشتی، ورزش ملی</span></h2>
+  <p class="lead">En Iran, la lutte (<i>koshti</i>) est bien plus qu’un sport : c’est le sport national, pratiqué et suivi dans tout le pays, et les lutteurs iraniens comptent parmi les meilleurs du monde en lutte libre comme en lutte gréco-romaine.</p>
+  <div class="lutte">
+   <div>
+    <h3>La lutte pahlavani et la zourkhaneh</h3>
+    <p>La forme traditionnelle, la <b>lutte pahlavani</b> (<span class="fa">کشتی پهلوانی</span>), se pratique dans la <b>zourkhaneh</b>, la « maison de force » : une salle au bassin octogonal creusé dans le sol, où les athlètes s’entraînent ensemble. Au rythme du <i>zarb</i>, le tambour du <b>morshed</b> qui récite des vers du Livre des rois de Ferdowsi, ils enchaînent les exercices avec les massues (<i>meel</i>), l’arc de fer (<i>kabbadeh</i>), les planches (<i>sang</i>) et les rotations, puis les combats.</p>
+    <p>Le titre de <b>pahlavan</b> ne récompense pas seulement la force : il honore la loyauté, l’humilité et la générosité, dans la tradition chevaleresque de la <i>javanmardi</i>. Ces rituels sont inscrits depuis 2010 au patrimoine culturel immatériel de l’humanité par l’UNESCO.</p>
+   </div>
+   <div class="lutte-img">
+    <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Zurkhaneh%2C_Yazd_01.jpg/960px-Zurkhaneh%2C_Yazd_01.jpg" alt="Athlètes à l’entraînement dans une zourkhaneh de Yazd" loading="lazy" decoding="async" width="960" height="640"><figcaption>Une zourkhaneh à Yazd. Photo : Bernard Gagnon, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Zurkhaneh,_Yazd_01.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+    <figure class="photo"><img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Antoin_Sevruguin_zoorkhaneh.jpg" alt="Athlètes d’une zourkhaneh photographiés à la fin du XIXe siècle" loading="lazy" decoding="async" width="375" height="492" style="aspect-ratio:auto;max-height:420px;object-fit:contain;background:#222"><figcaption>Zourkhaneh à la fin du XIX<sup>e</sup> siècle. Photo : Antoin Sevruguin, domaine public, via <a href="https://commons.wikimedia.org/wiki/File:Antoin_Sevruguin_zoorkhaneh.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sect" id="langue">
  <div class="wrap">
   <h2>La langue persane<span class="fa">زبان فارسی</span></h2>
   <p class="lead">Le persan se parle en Iran (fârsi), en Afghanistan (dari) et au Tadjikistan (tadjik). Il s'écrit de droite à gauche avec un alphabet de 32 lettres, dérivé de l'alphabet arabe et enrichi de quatre lettres : پ چ ژ گ.</p>
@@ -113,7 +134,7 @@ td.fa{font-size:18px;color:var(--tq)}
  </div>
 </section>
 
-<section class="band sect" id="prenoms">
+<section class="band soft sect" id="prenoms">
  <div class="wrap">
   <h2>Prénoms persans<span class="fa">نام‌های ایرانی</span></h2>
   <p class="lead">Des prénoms puisés dans la nature, la poésie et le Shâhnâmeh.</p>

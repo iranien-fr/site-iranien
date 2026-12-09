@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Découvrir l'Iran : carte, villes et sites à visiter (Ispahan, Chiraz, Persépolis…) – Iranien.org</title>
-<meta name="description" content="Carte de l'Iran et grandes étapes du voyage : Téhéran, Kashan, Ispahan, Yazd, Persépolis, Chiraz, Kerman, Tabriz, Mashhad, la Caspienne et le golfe Persique. Ce qu'il faut y voir.">
+<title>Découvrir l'Iran : géographie, histoire et patrimoine des grandes villes – Iranien.org</title>
+<meta name="description" content="Carte de l'Iran, géographie, histoire et patrimoine : Téhéran, Kashan, Ispahan, Yazd, Persépolis, Chiraz, Kerman, Tabriz, Mashhad, la Caspienne et le golfe Persique.">
 <link rel="canonical" href="https://iranien.org/decouvrir-iran.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Iranien.org">
-<meta property="og:title" content="Découvrir l'Iran : carte, villes et sites à visiter – Iranien.org">
-<meta property="og:description" content="Téhéran, Ispahan, Chiraz, Persépolis, Yazd, Tabriz, Mashhad… les grandes étapes de l'Iran et ce qu'on peut y découvrir.">
+<meta property="og:title" content="Découvrir l'Iran : géographie, histoire et patrimoine – Iranien.org">
+<meta property="og:description" content="Téhéran, Ispahan, Chiraz, Persépolis, Yazd, Tabriz, Mashhad… la géographie, l'histoire et le patrimoine des grandes villes de l'Iran.">
 <meta property="og:url" content="https://iranien.org/decouvrir-iran.html">
 <meta property="og:image" content="https://iranien.org/og.png">
 <meta property="og:locale" content="fr_FR">
@@ -25,7 +25,6 @@
 .sub{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .sub a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .sub a:hover{color:var(--tq);border-color:var(--tq)}
-.warn{margin-top:20px;border-left:4px solid var(--pom);background:var(--bg);border-radius:12px;padding:14px 18px;font-size:15.5px}
 #carte{height:min(70vh,520px);border-radius:18px;border:1px solid var(--line);margin-top:22px;z-index:0}
 .leaflet-popup-content{font:15px/1.45 var(--sans)}.leaflet-popup-content b{font-size:16px}
 .etapes{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:22px}
@@ -35,13 +34,10 @@
 .etape ul{padding-left:20px;margin:8px 0 0}.etape li{margin:4px 0}
 .etape .carte-lien{font-size:14px;background:none;border:0;padding:0;color:var(--tq);cursor:pointer;text-decoration:underline;font-family:inherit;margin-top:8px}
 .unesco{font-size:12.5px;font-weight:600;color:var(--tq);border:1px solid var(--tq);border-radius:999px;padding:1px 8px;white-space:nowrap}
-.circuit{counter-reset:c;list-style:none;padding:0;display:grid;gap:10px;margin-top:16px}
-.circuit li{counter-increment:c;position:relative;padding:12px 16px 12px 56px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-.circuit li::before{content:counter(c);position:absolute;left:14px;top:11px;width:30px;height:30px;border-radius:50%;background:var(--tq);color:#fff;display:grid;place-items:center;font-weight:600}
 .photo{margin:-20px -22px 14px;overflow:hidden;border-radius:18px 18px 0 0;background:var(--soft)}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .photo figcaption{font-size:11.5px;color:var(--mute);padding:6px 22px 0;line-height:1.35}.photo figcaption a{color:inherit}
-.sante{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));margin-top:18px}.sante ul{padding-left:18px;margin:6px 0 0}.sante li{margin:5px 0;font-size:15px}.sante h3{font-size:21px;margin:6px 0 0}
+.bref{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));margin-top:18px}.bref ul{padding-left:18px;margin:6px 0 0}.bref li{margin:4px 0}.bref p{margin:6px 0 0}
 .source{font-size:13.5px;color:var(--mute);margin-top:22px}
 </style>
 
@@ -49,24 +45,22 @@
  <div class="wrap">
   <p style="font-size:14px;color:var(--mute)"><a href="index.html" style="color:inherit">Accueil</a> › <a href="culture.html" style="color:inherit">Culture</a> › Découvrir l'Iran</p>
   <h1>Découvrir l'Iran <span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">ایران‌گردی</span></h1>
-  <p class="lead">Des palais de Téhéran aux jardins de Chiraz, des coupoles d'Ispahan aux tours du vent de Yazd : les grandes étapes de l'Iran, sur une carte, avec ce que chacune a de particulier. Pour préparer un retour aux sources, faire découvrir le pays à ses enfants ou simplement rêver.</p>
-  <nav class="sub" aria-label="Étapes"><a href="#carte-iran">Carte</a><a href="#sante-voyage">Santé du voyageur</a><a href="#teheran">Téhéran</a><a href="#kashan">Kashan</a><a href="#ispahan">Ispahan</a><a href="#yazd">Yazd</a><a href="#persepolis">Persépolis</a><a href="#chiraz">Chiraz</a><a href="#kerman">Kerman et Bam</a><a href="#tabriz">Tabriz</a><a href="#mashhad">Mashhad</a><a href="#caspienne">Caspienne</a><a href="#golfe">Golfe Persique</a><a href="#circuit">Circuit classique</a></nav>
-  <div class="warn" id="conseils-voyage"><strong>Avant tout projet de voyage</strong> : les autorités de la France, de la Belgique, de la Suisse, du Canada et du Luxembourg déconseillent actuellement de se rendre en Iran. Consultez les conseils aux voyageurs du pays dont vous avez la nationalité, régulièrement mis à jour, et ceux de votre autre pays de nationalité si vous en avez plusieurs :
-   <span class="cv-liens"><a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/iran/dernieres-minutes-et-alertes" rel="noopener" target="_blank" data-pays="FR">France</a> · <a href="https://diplomatie.belgium.be/fr/pays/iran/voyager-en-iran-conseils-aux-voyageurs/derniere-mise-jour-iran" rel="noopener" target="_blank" data-pays="BE">Belgique</a> · <a href="https://www.eda.admin.ch/fr/conseils-pour-les-voyages-iran" rel="noopener" target="_blank" data-pays="CH">Suisse</a> · <a href="https://voyage.gc.ca/destinations/iran" rel="noopener" target="_blank" data-pays="CA">Canada</a> · <a href="https://gouvernement.lu/fr/actualites/toutes_actualites.gouv2024_maee+fr+actualites+communiques+2026+26-avis-voyage-moyen-orient.html" rel="noopener" target="_blank" data-pays="LU">Luxembourg</a></span></div>
+  <p class="lead">Des palais de Téhéran aux jardins de Chiraz, des coupoles d'Ispahan aux tours du vent de Yazd : les grandes villes et régions de l'Iran, sur une carte, avec leur histoire et leur patrimoine. Pour mieux connaître le pays, le faire découvrir à ses enfants ou simplement rêver.</p>
+  <nav class="sub" aria-label="Villes et régions"><a href="#carte-iran">Carte</a><a href="#teheran">Téhéran</a><a href="#kashan">Kashan</a><a href="#ispahan">Ispahan</a><a href="#yazd">Yazd</a><a href="#persepolis">Persépolis</a><a href="#chiraz">Chiraz</a><a href="#kerman">Kerman et Bam</a><a href="#tabriz">Tabriz</a><a href="#mashhad">Mashhad</a><a href="#caspienne">Caspienne</a><a href="#golfe">Golfe Persique</a><a href="#pays-iran">Repères</a></nav>
  </div>
 </section>
 
 <section class="band" id="carte-iran">
  <div class="wrap">
   <h2>La carte <span class="fa">نقشه</span></h2>
-  <p>Cliquez sur un point pour voir l'étape, puis sur « Lire la suite » pour en savoir plus.</p>
-  <div id="carte" role="region" aria-label="Carte des grandes étapes de l'Iran"></div>
+  <p>Cliquez sur un point pour voir la ville ou la région, puis sur « Lire la suite » pour en savoir plus.</p>
+  <div id="carte" role="region" aria-label="Carte des grandes villes et régions de l'Iran"></div>
  </div>
 </section>
 
 <section class="band soft">
  <div class="wrap">
-  <h2>Les grandes étapes <span class="fa">شهرها و دیدنی‌ها</span></h2>
+  <h2>Les grandes villes et régions <span class="fa">شهرها و منطقه‌ها</span></h2>
   <div class="etapes">
 
    <article class="etape" id="teheran" data-lat="35.6892" data-lng="51.3890" data-resume="La capitale, entre palais qajars, musées et montagnes de l'Alborz.">
@@ -79,7 +73,7 @@
      <li><b>Musée national d'Iran</b> : de la préhistoire à l'époque islamique</li>
      <li><b>Grand Bazar</b> et ses kilomètres d'allées couvertes</li>
      <li><b>Tour Azadi</b>, symbole de la ville</li>
-     <li><b>Darband</b> et <b>Tochal</b> : promenades et cafés dans la montagne, au nord de la ville</li>
+     <li><b>Darband</b> et <b>Tochal</b> : les contreforts de l'Alborz, au nord de la ville</li>
     </ul>
    </article>
 
@@ -92,7 +86,7 @@
      <li><b>Jardin de Fin</b>, l'un des plus anciens jardins persans <span class="unesco">UNESCO</span></li>
      <li><b>Maisons Tabatabaei et Boroujerdi</b> : cours, miroirs et stucs</li>
      <li><b>Hammam du sultan Amir Ahmad</b></li>
-     <li>À une heure : <b>Abyaneh</b>, village aux maisons d'argile rouge</li>
+     <li>Non loin : <b>Abyaneh</b>, village aux maisons d'argile rouge</li>
     </ul>
    </article>
 
@@ -129,7 +123,7 @@
     <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Persepolis_%E2%80%93_Gate_of_All_Nations_02.jpg/960px-Persepolis_%E2%80%93_Gate_of_All_Nations_02.jpg" alt="La porte de toutes les nations à Persépolis" loading="lazy" decoding="async" width="960" height="600"><figcaption>La porte de toutes les nations à Persépolis. Photo : Skot, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Persepolis_%E2%80%93_Gate_of_All_Nations_02.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Persépolis et Pasargades</h3><div class="fa">تخت جمشید و پاسارگاد</div>
     <span class="tag">L'empire achéménide</span>
-    <p>À une heure de Chiraz, les vestiges de la capitale de cérémonie fondée par Darius I<sup>er</sup> vers 518 av. J.-C., et le tombeau de Cyrus le Grand.</p>
+    <p>Près de Chiraz, les vestiges de la capitale de cérémonie fondée par Darius I<sup>er</sup> vers 518 av. J.-C., et le tombeau de Cyrus le Grand.</p>
     <ul>
      <li><b>Persépolis</b> : la porte des Nations, l'escalier de l'Apadana et ses bas-reliefs des peuples de l'empire <span class="unesco">UNESCO</span></li>
      <li><b>Naghsh-e Rostam</b> : tombeaux rupestres des rois achéménides et bas-reliefs sassanides</li>
@@ -141,7 +135,7 @@
     <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Mezquita_de_Nasirolmolk%2C_Shiraz%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_57-59_HDR.jpg/960px-Mezquita_de_Nasirolmolk%2C_Shiraz%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_57-59_HDR.jpg" alt="Les vitraux de la mosquée Nasir-ol-Molk à Chiraz" loading="lazy" decoding="async" width="960" height="600"><figcaption>Les vitraux de la mosquée Nasir-ol-Molk à Chiraz. Photo : Diego Delso, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Mezquita_de_Nasirolmolk,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_57-59_HDR.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Chiraz</h3><div class="fa">شیراز</div>
     <span class="tag">Poètes, roses et jardins</span>
-    <p>Ville de la poésie et des jardins, capitale de la dynastie Zand au XVIII<sup>e</sup> siècle. On y vient lire Hafez sur sa tombe.</p>
+    <p>Ville de la poésie et des jardins, capitale de la dynastie Zand au XVIII<sup>e</sup> siècle. Le tombeau de Hafez y reste un lieu de lecture et de récitation.</p>
     <ul>
      <li><b>Tombeaux de Hafez et de Saadi</b>, lieux de promenade et de récitation</li>
      <li><b>Jardin d'Eram</b> <span class="unesco">UNESCO</span></li>
@@ -155,7 +149,7 @@
     <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Fortaleza_de_Bam%2C_Ir%C3%A1n%2C_2016-09-23%2C_DD_04.jpg/960px-Fortaleza_de_Bam%2C_Ir%C3%A1n%2C_2016-09-23%2C_DD_04.jpg" alt="La citadelle de Bam" loading="lazy" decoding="async" width="960" height="600"><figcaption>La citadelle de Bam. Photo : Diego Delso, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Fortaleza_de_Bam,_Ir%C3%A1n,_2016-09-23,_DD_04.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Kerman et Bam</h3><div class="fa">کرمان و بم</div>
     <span class="tag">Aux portes du désert du Lut</span>
-    <p>Ville de bazar et de tapis, point de départ vers le désert et vers Bam.</p>
+    <p>Ville de bazar et de tapis, aux portes du désert du Lut et de Bam.</p>
     <ul>
      <li><b>Ensemble Ganjali Khan</b> : place, hammam et bazar</li>
      <li><b>Jardin de Shazdeh</b> à Mahan, en terrasses au milieu du désert <span class="unesco">UNESCO</span></li>
@@ -194,7 +188,7 @@
     <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Masuleh_Village.jpg/960px-Masuleh_Village.jpg" alt="Le village en terrasses de Masouleh" loading="lazy" decoding="async" width="960" height="600"><figcaption>Le village en terrasses de Masouleh. Photo : Mojtaba Matboyi, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Masuleh_Village.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>La Caspienne</h3><div class="fa">شمال</div>
     <span class="tag">Le « nord » vert des Iraniens</span>
-    <p>Entre la mer Caspienne et la chaîne de l'Alborz, un autre Iran : humide, vert, couvert de rizières et de forêts. Le lieu de vacances préféré des Téhéranais.</p>
+    <p>Entre la mer Caspienne et la chaîne de l'Alborz, un autre Iran : humide, vert, couvert de rizières et de forêts.</p>
     <ul>
      <li><b>Masouleh</b>, village en terrasses où les toits servent de rues</li>
      <li><b>Forêts hyrcaniennes</b>, forêts reliques millénaires <span class="unesco">UNESCO</span></li>
@@ -206,7 +200,7 @@
     <figure class="photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Khezr_Beach%2C_Hormoz_Island%2C_Persian_Gulf%2C_Iran%2C_02-09-2008.jpg/960px-Khezr_Beach%2C_Hormoz_Island%2C_Persian_Gulf%2C_Iran%2C_02-09-2008.jpg" alt="La plage de Khezr sur l’île d’Hormuz" loading="lazy" decoding="async" width="960" height="600"><figcaption>La plage de Khezr sur l’île d’Hormuz. Photo : Hamed Saber, <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener license" target="_blank">CC BY-SA 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Khezr_Beach,_Hormoz_Island,_Persian_Gulf,_Iran,_02-09-2008.jpg" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>
     <h3>Le golfe Persique</h3><div class="fa">خلیج فارس</div>
     <span class="tag">Îles, mangroves et terres colorées</span>
-    <p>Au sud, un climat chaud presque toute l'année, à visiter de préférence en hiver.</p>
+    <p>Au sud, une côte au climat chaud presque toute l'année, ouverte depuis l'Antiquité sur les routes maritimes de l'océan Indien.</p>
     <ul>
      <li><b>Île de Qeshm</b> : géoparc, vallée des étoiles, forêts de mangroves</li>
      <li><b>Île d'Hormuz</b> : plages et montagnes aux sables rouges, ocre et violets</li>
@@ -218,54 +212,22 @@
  </div>
 </section>
 
-<section class="band soft" id="sante-voyage" style="scroll-margin-top:110px">
+<section class="band" id="pays-iran" style="scroll-margin-top:110px">
  <div class="wrap" style="max-width:960px">
-  <h2>Santé du voyageur en Iran <span class="fa">سلامت مسافر در ایران</span></h2>
-  <p class="lead">Repères tirés de la fiche santé officielle de France Diplomatie sur l’Iran (mise à jour du 15 septembre 2026). Ils ne remplacent pas une consultation de médecine des voyages, à prévoir plusieurs semaines avant le départ.</p>
-  <div class="sante">
-   <div class="card"><span class="chip tq">Avant le départ</span><h3>Consultation et assurance</h3><ul>
-    <li>Voir son médecin traitant ou un centre de vaccinations internationales, et éventuellement son dentiste.</li>
-    <li>Souscrire une assurance ou une assistance couvrant les soins, l’hospitalisation et le rapatriement sanitaire : ces frais ne sont jamais pris en charge par l’ambassade.</li></ul></div>
-   <div class="card"><span class="chip tq">Vaccinations</span><h3>Recommandées</h3><ul>
-    <li>Être à jour de son calendrier vaccinal : diphtérie, tétanos, poliomyélite, coqueluche, rougeole.</li>
-    <li>Selon la durée et les conditions du séjour : hépatite A et fièvre typhoïde.</li>
-    <li>Hépatite B pour les séjours fréquents ou prolongés.</li>
-    <li>La fiche officielle ne mentionne pas de vaccination obligatoire, mais les exigences d’entrée peuvent évoluer : vérifiez-les avant de partir.</li></ul></div>
-   <div class="card"><span class="chip tq">Médicaments</span><h3>Trousse personnelle</h3><ul>
-    <li>Emporter les traitements habituels en quantité suffisante, dans leur emballage d’origine, avec une ordonnance rédigée en DCI.</li>
-    <li>Vérifier que chaque médicament est autorisé en Iran.</li>
-    <li>Des pénuries de médicaments importés et des contrefaçons sont signalées : ne jamais acheter de médicaments dans la rue.</li></ul></div>
-   <div class="card"><span class="chip pom">Zones à risque</span><h3>Selon les régions</h3><ul>
-    <li><b>Paludisme</b> : transmission saisonnière, de mars à novembre, dans les zones rurales de l’Hormozgan (golfe Persique) et de la province de Kerman, et dans le sud du Sistan-Baloutchistan. Protection contre les piqûres et, selon l’avis médical, traitement préventif.</li>
-    <li><b>Leishmaniose</b> : présente dans le sud du pays ; ni vaccin ni traitement préventif, d’où la protection contre les piqûres nocturnes.</li>
-    <li><b>Choléra</b> : poussées en été, surtout autour de Téhéran, Qom, Ispahan et au Sistan-Baloutchistan ; hygiène de l’eau et des aliments.</li>
-    <li><b>Pollution de l’air</b> : très élevée à Téhéran et dans plusieurs grandes villes, à prendre en compte pour les personnes asthmatiques, cardiaques, âgées, les enfants et les femmes enceintes.</li>
-    <li><b>Autres</b> : éviter le contact avec les dromadaires (coronavirus MERS) et avec les oiseaux sauvages et volailles, notamment près de la Caspienne (grippe aviaire).</li></ul></div>
-   <div class="card"><span class="chip tq">Sur place</span><h3>Hygiène et soins</h3><ul>
-    <li>Se laver souvent les mains, boire de l’eau en bouteille, bien cuire les aliments, peler les fruits.</li>
-    <li>Le corps médical est jugé de bonne qualité ; en cas de problème sérieux, contacter son ambassade.</li>
-    <li>Fièvre pendant le séjour ou dans les semaines qui suivent le retour : consulter rapidement en précisant le voyage.</li></ul></div>
+  <h2>L’Iran en quelques repères <span class="fa">ایران در یک نگاه</span></h2>
+  <div class="bref">
+   <div class="card"><span class="chip tq">Géographie</span><h3>Un haut plateau entre deux mers</h3><p>Avec environ 1,6 million de km², l’Iran est près de trois fois plus étendu que la France. Son centre est un vaste plateau, à plus de 1 000 mètres d’altitude, bordé au nord par la chaîne de l’Alborz, dont le Damavand (5 610 m) est le point culminant, et à l’ouest par les monts Zagros. À l’intérieur s’étendent deux grands déserts, le Dasht-e Kavir et le Lut. Le pays s’ouvre au nord sur la mer Caspienne et au sud sur le golfe Persique et la mer d’Oman.</p></div>
+   <div class="card"><span class="chip">Histoire</span><h3>Plus de cinq mille ans d’histoire</h3><ul>
+    <li><b>Élam</b> (IIIe–Ier millénaire av. J.-C.) : l’une des plus anciennes civilisations urbaines, autour de Suse.</li>
+    <li><b>Achéménides</b> (VIe–IVe siècle av. J.-C.) : l’empire de Cyrus et de Darius, de Pasargades et Persépolis.</li>
+    <li><b>Parthes et Sassanides</b> (IIIe siècle av. J.-C.–VIIe siècle) : les grands empires de l’Antiquité tardive.</li>
+    <li><b>VIIe–XVe siècle</b> : islamisation, renaissance de la langue persane, âge d’or de la poésie (Ferdowsi, Khayyam, Saadi, Rûmî, Hafez).</li>
+    <li><b>Safavides</b> (1501–1736) : Ispahan, capitale des arts et de l’architecture.</li>
+    <li><b>Zand et Qajars</b> (XVIIIe–XIXe siècle) : Chiraz puis Téhéran deviennent capitales.</li>
+    <li><b>1935</b> : la Perse prend officiellement le nom d’Iran.</li></ul></div>
+   <div class="card"><span class="chip pom">Culture</span><h3>Une mosaïque de peuples et de langues</h3><p>Le persan, langue officielle, est aussi la langue de l’Afghanistan (dari) et du Tadjikistan (tadjik). Le pays compte d’autres langues et cultures : azéri, kurde, lori, baloutche, arabe, turkmène, arménien, assyrien… Poésie, calligraphie, miniature, tapis, musique classique persane et jardins forment un patrimoine partagé bien au-delà des frontières.</p></div>
+   <div class="card"><span class="chip tq">Patrimoine</span><h3>Des sites inscrits au patrimoine mondial</h3><p>Persépolis, la place d’Ispahan, la vieille ville de Yazd, le jardin persan, les qanats, le bazar de Tabriz, les forêts hyrcaniennes ou le désert du Lut figurent parmi les nombreux biens iraniens inscrits sur la liste du patrimoine mondial de l’UNESCO.</p></div>
   </div>
-  <p style="margin-top:20px"><b>Fiches santé officielles :</b> <a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/iran/conseils-aux-voyageurs-sante" rel="noopener" target="_blank">France</a> · <a href="https://diplomatie.belgium.be/fr/pays/iran" rel="noopener" target="_blank">Belgique (rubrique « Santé et hygiène »)</a> · <a href="https://www.eda.admin.ch/fr/conseils-pour-les-voyages-iran" rel="noopener" target="_blank">Suisse</a> · <a href="https://voyage.gc.ca/destinations/iran" rel="noopener" target="_blank">Canada (section « Santé »)</a></p>
-  <p class="note">Ces informations générales ne constituent pas un avis médical personnalisé et peuvent évoluer : seule la fiche officielle à jour fait foi.</p>
- </div>
-</section>
-
-<section class="band" id="circuit">
- <div class="wrap" style="max-width:860px">
-  <h2>Le circuit classique <span class="fa">مسیر کلاسیک</span></h2>
-  <p>Le parcours que proposent la plupart des agences, du nord au sud, en deux semaines environ :</p>
-  <ol class="circuit">
-   <li><b>Téhéran</b> : musées et palais (2 jours)</li>
-   <li><b>Kashan</b> et le village d'Abyaneh (1 à 2 jours)</li>
-   <li><b>Ispahan</b> : la place royale, les mosquées et les ponts (3 jours)</li>
-   <li><b>Yazd</b> et le désert (2 jours)</li>
-   <li><b>Pasargades</b> et <b>Persépolis</b>, en route vers le sud (1 jour)</li>
-   <li><b>Chiraz</b> : poètes et jardins (2 jours)</li>
-  </ol>
-  <p>Avec plus de temps, on ajoute Kerman et le désert du Lut, Tabriz au nord-ouest, ou les îles du golfe en hiver.</p>
-  <p><b>Quand partir ?</b> Le printemps (avril–mai) et l'automne (octobre–novembre) sont les saisons les plus agréables. La période de Norouz, fin mars, est très animée : les Iraniens voyagent eux aussi.</p>
-  <div class="warn">Cette page a une vocation culturelle. Elle ne constitue pas une incitation au voyage : la situation évolue, consultez toujours les <a href="#conseils-voyage">conseils aux voyageurs de votre pays</a> avant de partir.</div>
   <p class="source">Sites signalés « UNESCO » : inscrits au patrimoine mondial de l'UNESCO (liste officielle sur <a href="https://whc.unesco.org/fr/etatsparties/ir" rel="noopener" target="_blank">whc.unesco.org</a>). Fond de carte © OpenStreetMap.</p>
   <p>Envie d'aller plus loin ? <a href="culture.html">Culture persane</a> · <a href="cuisine.html">Cuisine persane et afghane</a></p>
  </div>
