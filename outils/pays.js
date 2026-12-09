@@ -13,6 +13,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://iranien.org';
 const SEUIL = 5; /* nombre minimal d'adresses pour qu'un espace soit indexé */
 const { VILLES, file: villeFile } = require('./villes.js');
+const { GUIDES, fichier: guideFile } = require('./pratique.js');
 
 const sandbox = {}; sandbox.window = sandbox;
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8'), sandbox);
@@ -75,8 +76,8 @@ function page(p) {
   <p style="margin-top:18px"><a href="/associations.html${q}">Toutes les associations professionnelles ${esc(p.en)} →</a></p>`
     : `<p class="note" style="font-size:15px">Aucune association professionnelle n’est encore référencée ${esc(p.en)}. <a href="/proposer.html${q}#association">Référencer une association</a>.</p>`;
 
-  const portail = p.code === 'FR'
-    ? `<a class="card" href="/pratique.html" style="text-decoration:none;color:inherit"><span class="chip">Vie pratique · <span class="fa">راهنمای زندگی</span></span><h3>Démarches en France</h3><p>Titre de séjour, diplômes, permis, santé, banque : les liens officiels, et le convertisseur de dates persanes.</p><span style="color:var(--tq);font-weight:600">Ouvrir le guide →</span></a>`
+  const portail = GUIDES[p.code]
+    ? `<a class="card" href="/${guideFile(p)}" style="text-decoration:none;color:inherit"><span class="chip">Vie pratique · <span class="fa">راهنمای زندگی</span></span><h3>Démarches ${esc(p.en)}</h3><p>Séjour, traduction, diplômes, santé, permis, banque et langue : les démarches courantes et les liens officiels.</p><span style="color:var(--tq);font-weight:600">Ouvrir le guide →</span></a>`
     : p.portail
       ? `<a class="card" href="${p.portail[1]}" rel="noopener" target="_blank" style="text-decoration:none;color:inherit"><span class="chip">Vie pratique · <span class="fa">راهنمای زندگی</span></span><h3>Démarches ${esc(p.en)}</h3><p>Le portail officiel ${esc(p.portail[0])} oriente vers les services compétents. Seul le site officiel fait foi.</p><span style="color:var(--tq);font-weight:600">${esc(p.portail[0])} →</span></a>`
       : `<a class="card" href="/pratique.html" style="text-decoration:none;color:inherit"><span class="chip">Vie pratique · <span class="fa">راهنمای زندگی</span></span><h3>Convertisseur de dates</h3><p>Passer du calendrier persan au calendrier grégorien, et les portails officiels des pays francophones.</p><span style="color:var(--tq);font-weight:600">Ouvrir le guide →</span></a>`;

@@ -99,6 +99,7 @@ function jsonLdFor(file) {
 }
 
 require('./villes.js'); /* pages par ville, avant le pré-rendu */
+require('./pratique.js'); /* guides « Vie pratique » par pays */
 require('./pays.js');   /* espaces nationaux /france/, /belgique/… */
 (async () => {
   /* Petit serveur local pour charger les pages telles quelles */

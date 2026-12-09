@@ -18,6 +18,9 @@ const curPays = PAYS_L.find(p => p.code === (document.body.dataset.pays || ''));
 const GLOBE = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 4 6.2 4 9.5s-1.2 6.5-4 9.5c-2.8-3-4-6.2-4-9.5s1.2-6.5 4-9.5z"/></svg>`;
 const SELECTEUR = `<details class="pays-sel" id="pays-sel"><summary>${GLOBE}<span>Choisir votre pays</span>${curPays ? `<b>· ${curPays.nom}</b>` : '<b>· International</b>'}</summary>
  <div class="pays-pop" role="list"><a role="listitem" href="/"${!curPays && page==='accueil' ? ' aria-current="page"' : ''}><span>Accueil international</span><span class="fa">همهٔ کشورها</span></a>${PAYS_L.map(p => `<a role="listitem" href="/${p.slug}/"${curPays===p ? ' aria-current="page"' : ''}><span>${p.nom}</span><span class="fa">${p.fa}</span></a>`).join('')}</div></details>`;
+/* « Vie pratique » mène au guide du pays courant quand il en a un */
+const GUIDE_PAYS = ['FR','BE','CH','CA','LU'];
+if (curPays && GUIDE_PAYS.includes(curPays.code)) NAV.find(n => n[3] === 'pratique')[0] = `/${curPays.slug}/vie-pratique.html`;
 const head = document.getElementById('top');
 if (head) head.innerHTML = `<div class="wrap">
  <a class="brand" href="/">${LOGO}<span><b>Iranien.org</b><small>${SLOGAN_FA}</small></span></a>
