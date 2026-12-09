@@ -122,4 +122,6 @@ window.PROCATS = [
  ['pro-arts','Arts, culture et médias','هنر، فرهنگ و رسانه','Artistes, musiciens, journalistes, traducteurs littéraires'],
  ['pro-etudiants','Étudiants et jeunes diplômés','دانشجویان و فارغ‌التحصیلان','Associations étudiantes, réseaux d’anciens']
 ];
-window.ASSOS = []; /* ex. {cat:'pro-sante', nom:'…', ville:'…', web:'https://…', texte:'…'} */
+window.ASSOS = [
+ {cat:'pro-recherche', nom:'CUERIA – Centre universitaire d’études et de recherches iraniennes d’Alsace', ville:'67 boulevard d’Anvers, 67000 Strasbourg', web:'https://cueria.fr/', texte:'Enseignements, conférences, colloques et expositions sur l’Iran et sa culture. Contact : hb@cueria.fr · 09 86 56 46 53'}
+]; /* ex. {cat:'pro-sante', nom:'…', ville:'…', web:'https://…', texte:'…'} */
