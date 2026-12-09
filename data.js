@@ -124,6 +124,6 @@ window.PROCATS = [
 ];
 window.ASSOS = [
  {cat:'pro-sante', nom:'AMDPI – Association des médecins, dentistes et pharmaciens iraniens en France', ville:'Paris', web:'http://amdpifrance.com/', texte:'Formation continue, recherche médicale et échanges confraternels entre médecins, dentistes et pharmaciens d’origine iranienne. Association sans orientation politique ni religieuse.'},
- {cat:'pro-droit', nom:'SAFIR – Société des avocats et juristes franco-iraniens', ville:'Paris', web:'https://www.avocatparis.org/vie-associative/societe-des-avocats-franco-iraniens', texte:'Fondée en 2000 à Paris, elle réunit avocats, universitaires et juristes franco-iraniens autour de la pratique du droit, des échanges culturels et de l’entraide. Référencée dans la vie associative du barreau de Paris.'},
+ {cat:'pro-droit', nom:'SAFIR – Société des avocats et juristes franco-iraniens', ville:'Paris', web:'https://safir-france.org/', texte:'Fondée en 2000 à Paris, elle réunit avocats, universitaires et juristes franco-iraniens partageant une double culture juridique et linguistique, en dehors de toute appartenance politique ou confessionnelle. Contact : safir.avocats@gmail.com'},
  {cat:'pro-recherche', nom:'CUERIA – Centre universitaire d’études et de recherches iraniennes d’Alsace', ville:'67 boulevard d’Anvers, 67000 Strasbourg', web:'https://cueria.fr/', texte:'Enseignements, conférences, colloques et expositions sur l’Iran et sa culture. Contact : hb@cueria.fr · 09 86 56 46 53'}
 ]; /* ex. {cat:'pro-sante', nom:'…', ville:'…', web:'https://…', texte:'…'} */
