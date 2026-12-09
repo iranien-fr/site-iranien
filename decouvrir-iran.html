@@ -17,6 +17,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>.cv-liens{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:8px;font-weight:600}</style>
 </head>
 <body data-page="culture">
 <header class="top" id="top"></header>
@@ -46,7 +47,8 @@
   <h1>Découvrir l'Iran <span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">ایران‌گردی</span></h1>
   <p class="lead">Des palais de Téhéran aux jardins de Chiraz, des coupoles d'Ispahan aux tours du vent de Yazd : les grandes étapes de l'Iran, sur une carte, avec ce que chacune a de particulier. Pour préparer un retour aux sources, faire découvrir le pays à ses enfants ou simplement rêver.</p>
   <nav class="sub" aria-label="Étapes"><a href="#carte-iran">Carte</a><a href="#teheran">Téhéran</a><a href="#kashan">Kashan</a><a href="#ispahan">Ispahan</a><a href="#yazd">Yazd</a><a href="#persepolis">Persépolis</a><a href="#chiraz">Chiraz</a><a href="#kerman">Kerman et Bam</a><a href="#tabriz">Tabriz</a><a href="#mashhad">Mashhad</a><a href="#caspienne">Caspienne</a><a href="#golfe">Golfe Persique</a><a href="#circuit">Circuit classique</a></nav>
-  <div class="warn"><strong>Avant tout projet de voyage</strong> : le ministère français de l'Europe et des Affaires étrangères déconseille formellement aux ressortissants français de se rendre en Iran. Consultez ses <a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/iran/conseils-aux-voyageurs-contacts-utiles" rel="noopener" target="_blank">conseils aux voyageurs</a>, régulièrement mis à jour, et ceux de votre pays de nationalité si vous en avez une autre.</div>
+  <div class="warn" id="conseils-voyage"><strong>Avant tout projet de voyage</strong> : les autorités de la France, de la Belgique, de la Suisse, du Canada et du Luxembourg déconseillent actuellement de se rendre en Iran. Consultez les conseils aux voyageurs du pays dont vous avez la nationalité, régulièrement mis à jour, et ceux de votre autre pays de nationalité si vous en avez plusieurs :
+   <span class="cv-liens"><a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/iran/conseils-aux-voyageurs-contacts-utiles" rel="noopener" target="_blank" data-pays="FR">France</a> · <a href="https://diplomatie.belgium.be/fr/pays/iran/voyager-en-iran-conseils-aux-voyageurs/derniere-mise-jour-iran" rel="noopener" target="_blank" data-pays="BE">Belgique</a> · <a href="https://www.eda.admin.ch/fr/conseils-pour-les-voyages-iran" rel="noopener" target="_blank" data-pays="CH">Suisse</a> · <a href="https://voyage.gc.ca/destinations/iran" rel="noopener" target="_blank" data-pays="CA">Canada</a> · <a href="https://mae.gouvernement.lu/en/services-aux-citoyens/avis-de-voyage.html" rel="noopener" target="_blank" data-pays="LU">Luxembourg</a></span></div>
  </div>
 </section>
 
@@ -215,7 +217,7 @@
   </ol>
   <p>Avec plus de temps, on ajoute Kerman et le désert du Lut, Tabriz au nord-ouest, ou les îles du golfe en hiver.</p>
   <p><b>Quand partir ?</b> Le printemps (avril–mai) et l'automne (octobre–novembre) sont les saisons les plus agréables. La période de Norouz, fin mars, est très animée : les Iraniens voyagent eux aussi.</p>
-  <div class="warn">Cette page a une vocation culturelle. Elle ne constitue pas une incitation au voyage : la situation évolue, consultez toujours les <a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/iran/conseils-aux-voyageurs-contacts-utiles" rel="noopener" target="_blank">conseils aux voyageurs</a> avant de partir.</div>
+  <div class="warn">Cette page a une vocation culturelle. Elle ne constitue pas une incitation au voyage : la situation évolue, consultez toujours les <a href="#conseils-voyage">conseils aux voyageurs de votre pays</a> avant de partir.</div>
   <p class="source">Sites signalés « UNESCO » : inscrits au patrimoine mondial de l'UNESCO (liste officielle sur <a href="https://whc.unesco.org/fr/etatsparties/ir" rel="noopener" target="_blank">whc.unesco.org</a>). Fond de carte © OpenStreetMap.</p>
   <p>Envie d'aller plus loin ? <a href="culture.html">Culture persane</a> · <a href="cuisine.html">Cuisine persane et afghane</a></p>
  </div>
