@@ -58,7 +58,7 @@ function page(p) {
   const regs = compte(fiches, f => f.region);
   const villes = compte(fiches, f => D.villeNom(f.ville));
   const paysAutres = p.autres ? compte(fiches, f => f.paysNom || '') : [];
-  const pagesVille = p.code === 'FR' ? VILLES : [];
+  const pagesVille = VILLES.filter(v => (v.pays || 'FR') === p.code);
   const annuaire = fiches.length ? `
   ${fiches.length <= 30 ? `<div class="grid" style="margin-top:20px">${fiches.map(f => `<div class="card"><span class="chip tq">${esc((D.CATS.find(c => c[0] === f.cat) || [, ''])[1])}</span><h3 style="font-size:21px;margin:4px 0 0">${esc(f.nom)}</h3><p style="margin:0;color:var(--tq);font-size:14px">${esc(f.cuisine || '')}</p><p style="margin:0">${esc([f.adresse, f.ville].filter(Boolean).join(', '))}${f.tel ? `<br><a href="tel:${esc(f.tel.replace(/\s/g, ''))}">${esc(f.tel)}</a>` : ''}${f.web ? `<br><a href="${esc(f.web)}" rel="noopener" target="_blank">Site web</a>` : ''}</p>${f.verif === false ? `<p class="note" style="margin:4px 0 0">Fiche non vérifiée par l’établissement · <a href="mailto:contact@iranien.org?subject=${encodeURIComponent('Fiche ' + f.nom + ' – ' + f.ville)}">corriger ou retirer</a></p>` : ''}</div>`).join('')}</div>` : ''}
   <div class="cats" style="margin-top:20px">${cats.map(([c, n]) => `<a class="cat" href="/annuaire.html${q}#${c[0]}"><b>${esc(c[1])}</b><span class="fa">${esc(c[2])}</span><span class="cnt">${pl(n, 'adresse')}</span></a>`).join('')}</div>

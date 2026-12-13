@@ -168,6 +168,13 @@ window.FICHES = [
  {"cat": "restaurants", "nom": "Rice House", "cuisine": "Cuisine persane (riz et ragoûts)", "adresse": "10 rue du Fort Bourbon", "ville": "L-1249 Luxembourg", "region": "Canton de Luxembourg", "pays": "LU", "web": "", "verif": false},
  {"cat": "restaurants", "nom": "Toranj", "cuisine": "Cuisine iranienne, grillades au charbon", "adresse": "321 route d’Arlon", "ville": "L-8011 Strassen", "region": "Canton de Luxembourg", "pays": "LU", "web": "", "verif": false, "tel": "+352 621 156 338"},
  {"cat": "restaurants", "nom": "Shiraz Food", "cuisine": "Cuisine persane", "adresse": "1A rue Saint-Nicolas", "ville": "L-4636 Differdange", "region": "Canton d’Esch-sur-Alzette", "pays": "LU", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Caspian", "cuisine": "Cuisine iranienne, depuis 2012, à deux pas de la Grand-Place", "adresse": "26 rue de la Violette", "ville": "1000 Bruxelles", "region": "Région de Bruxelles-Capitale", "pays": "BE", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Saffron Food", "cuisine": "Cuisine persane et iranienne, grillades", "adresse": "14 rue du Marché aux Fromages", "ville": "1000 Bruxelles", "region": "Région de Bruxelles-Capitale", "pays": "BE", "web": "", "verif": false},
+ {"cat": "epiceries", "nom": "Supermarché Ispahan", "cuisine": "Supermarché iranien : dattes, épicerie persane", "adresse": "9 avenue de la Chasse", "ville": "1040 Etterbeek", "region": "Région de Bruxelles-Capitale", "pays": "BE", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Café Restaurant Shiraz", "cuisine": "Cuisine persane, à emporter", "adresse": "19 avenue du Léman", "ville": "1005 Lausanne", "region": "Vaud", "pays": "CH", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Little Persia", "cuisine": "Cuisine persane, à la carte ou buffet, près de la gare", "adresse": "7 avenue Louis-Ruchonnet", "ville": "1003 Lausanne", "region": "Vaud", "pays": "CH", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Parfums de Perse", "cuisine": "Café-restaurant iranien dans le Vieux-Montréal", "adresse": "48 rue McGill (H3C 6N2)", "ville": "Montréal", "region": "Québec", "pays": "CA", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Caspienne", "cuisine": "Cuisine iranienne", "adresse": "174A boulevard de l’Industrie", "ville": "Candiac", "region": "Québec", "pays": "CA", "web": "", "verif": false}
 ];
 
 window.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

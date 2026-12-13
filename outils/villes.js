@@ -1,5 +1,5 @@
 /*
- * Pages par ville d'Iranien.org (adresses-iraniennes-<ville>.html), dans l'espace France
+ * Pages par ville d'Iranien.org (adresses-iraniennes-<ville>.html), dans chaque espace national
  * Générées à partir de data.js : fiches de l'annuaire et événements de l'agenda.
  * Lancé automatiquement par outils/prerender.js ; peut aussi se lancer seul :
  *    node outils/villes.js
@@ -22,11 +22,17 @@ const VILLES = [
     'Les adresses persanophones de Marseille et de ses environs : restaurants, commerces et lieux où l’on parle persan.' },
   { slug: 'nice', nom: 'Nice', fa: 'نیس', match: /\bNice\b|Antibes|Cannes/, intro:
     'Les adresses persanophones de Nice et de la Côte d’Azur : restaurants, commerces et lieux où l’on parle persan.' },
+  { slug: 'bruxelles', pays: 'BE', nom: 'Bruxelles', fa: 'بروکسل', match: /Bruxelles|Auderghem|Uccle|Etterbeek|Ixelles|Saint-Gilles|Schaerbeek|Woluwe|Anderlecht|Molenbeek|Forest|Jette/, intro:
+    'Les adresses persanophones de Bruxelles et de sa région : restaurants iraniens, épicerie persane et lieux où l’on parle persan, du centre-ville à Uccle et Auderghem.' },
+  { slug: 'montreal', pays: 'CA', nom: 'Montréal', fa: 'مونترال', match: /Montréal|Laval|Longueuil|Brossard|Candiac|Westmount/, intro:
+    'Montréal accueille l’une des plus importantes communautés persanophones du Canada francophone. Voici les restaurants iraniens et afghans de la ville et de ses environs.' },
 ];
+const PAYS_DE = v => v.pays || 'FR';
 
 const sandbox = {}; sandbox.window = sandbox; /* comme dans le navigateur : window = contexte global */
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8'), sandbox);
 const D = sandbox, esc = D.esc;
+const PX = v => D.PAYS.find(p => p.code === PAYS_DE(v));
 const file = v => `adresses-iraniennes-${v.slug}.html`;
 const today = new Date().toISOString().slice(0, 10);
 
@@ -37,20 +43,21 @@ function fiche(f) {
 }
 
 function page(v) {
-  const fs_ = D.FICHES.filter(f => (D.paysDe(f) || {}).code === 'FR' && v.match.test(f.ville || ''));
+  const P = PX(v);
+  const fs_ = D.FICHES.filter(f => (D.paysDe(f) || {}).code === P.code && v.match.test(f.ville || ''));
   const cats = D.CATS.map(c => [c, fs_.filter(f => f.cat === c[0])]).filter(([, l]) => l.length);
-  const evs = D.upcoming().filter(e => (D.paysDe(e) || {}).code === 'FR' && v.match.test(e.lieu || ''));
-  const autres = VILLES.filter(x => x !== v).map(x => `<a href="${file(x)}">${x.nom}</a>`).join('');
+  const evs = D.upcoming().filter(e => (D.paysDe(e) || {}).code === P.code && v.match.test(e.lieu || ''));
+  const autres = VILLES.filter(x => x !== v && PAYS_DE(x) === P.code).map(x => `<a href="${file(x)}">${x.nom}</a>`).join('');
   const titre = `Adresses iraniennes à ${v.nom} : restaurants, épiceries, associations – Iranien.org`;
   const noms = cats.map(([c]) => c[1].toLowerCase()).slice(0, 3).join(', ');
   const desc = `${fs_.length} adresses persanophones à ${v.nom} : ${noms}. Annuaire gratuit, indépendant et apolitique des persanophones de toutes origines.`;
   const url = `${SITE}/${file(v)}`;
   const ld = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Adresses iraniennes et persanophones à ${v.nom}`, url, inLanguage: 'fr',
-    about: { '@type': 'City', name: v.nom, containedInPlace: { '@type': 'Country', name: 'France' } },
+    about: { '@type': 'City', name: v.nom, containedInPlace: { '@type': 'Country', name: P.nom } },
     breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Accueil international', item: SITE + '/' },
-      { '@type': 'ListItem', position: 2, name: 'France', item: SITE + '/france/' },
+      { '@type': 'ListItem', position: 2, name: P.nom, item: SITE + '/' + P.slug + '/' },
       { '@type': 'ListItem', position: 3, name: v.nom, item: url }] },
   };
   return `<!DOCTYPE html>
@@ -67,13 +74,13 @@ function page(v) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/og.png">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="${P.locale}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
-<body data-page="annuaire" data-pays="FR">
+<body data-page="annuaire" data-pays="${P.code}">
 <header class="top" id="top"></header>
 <style>
 .dir{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:26px}
@@ -87,18 +94,18 @@ function page(v) {
 </style>
 <section class="band soft">
  <div class="wrap">
-  <p class="crumb"><a href="/">Accueil international</a> › <a href="/france/">France</a> › ${esc(v.nom)}</p>
+  <p class="crumb"><a href="/">Accueil international</a> › <a href="/${P.slug}/">${esc(P.nom)}</a> › ${esc(v.nom)}</p>
   <h1>Adresses iraniennes à ${esc(v.nom)} <span class="fa" style="display:block;font-size:.5em;color:var(--tq);margin-top:10px">نشانی‌های فارسی‌زبانان در ${v.fa}</span></h1>
   <p class="lead">${v.intro}</p>
   <p class="cnt">${fs_.length} adresse${fs_.length > 1 ? 's' : ''} · mise à jour le ${new Date(today).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
   <div class="dir">
 ${cats.map(([c, l]) => `   <section class="sec${l.length > 6 ? ' wide' : ''}" id="${c[0]}"><h2>${esc(c[1])} à ${esc(v.nom)}</h2><div class="fa">${esc(c[2])}</div><p class="cnt">${l.length} adresse${l.length > 1 ? 's' : ''}</p>${l.map(fiche).join('')}</section>`).join('\n')}
   </div>
-${evs.length ? `  <h2 style="margin-top:34px">Prochains rendez-vous à ${esc(v.nom)}</h2>\n  <div class="evs">${evs.map(D.evCard).join('')}</div>\n  <p><a href="/agenda.html?pays=france">Tout l'agenda culturel en France →</a></p>` : ''}
+${evs.length ? `  <h2 style="margin-top:34px">Prochains rendez-vous à ${esc(v.nom)}</h2>\n  <div class="evs">${evs.map(D.evCard).join('')}</div>\n  <p><a href="/agenda.html?pays=${P.slug}">Tout l'agenda culturel ${esc(P.en)} →</a></p>` : ''}
   <h2 style="margin-top:34px">Vous connaissez une adresse à ${esc(v.nom)} ?</h2>
-  <p>Restaurant, commerce, professionnel, professeur ou association où l'on parle persan : l'inscription est gratuite. <a class="btn" href="/proposer.html?pays=france#fiche">Proposer une adresse</a></p>
-  <h2 style="margin-top:34px">Les autres villes</h2>
-  <div class="villes">${autres}<a href="/france/">Toute la France</a><a href="/">Autres pays</a></div>
+  <p>Restaurant, commerce, professionnel, professeur ou association où l'on parle persan : l'inscription est gratuite. <a class="btn" href="/proposer.html?pays=${P.slug}#fiche">Proposer une adresse</a></p>
+  <h2 style="margin-top:34px">${autres ? 'Les autres villes' : 'Plus d’adresses'}</h2>
+  <div class="villes">${autres}<a href="/${P.slug}/">Tout l’espace ${esc(P.nom)}</a><a href="/">Autres pays</a></div>
  </div>
 </section>
 <footer class="tile foot" id="foot"></footer>
