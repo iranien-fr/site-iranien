@@ -74,7 +74,7 @@ window.CATS = [
  ['photo','Photo et vidéo d’événements','عکاسی و فیلمبرداری'],['divers','Divers','گوناگون']
 ];
 window.FICHES = [
- {"cat": "sante", "nom": "Dr Ali Pezeshknia", "cuisine": "Gériatre, hôpital de Freyming-Merlebach", "adresse": "2 rue de France", "ville": "57800 Freyming-Merlebach", "region": "Grand Est", "pays": "FR", "web": "", "verif": false, "tel": "03 87 81 80 00"},
+ {"cat": "sante", "nom": "Dr Ali Pezeshknia", "cuisine": "Gériatre, hôpital de Freyming-Merlebach", "adresse": "2 rue de France", "ville": "57800 Freyming-Merlebach", "region": "Grand Est", "pays": "FR", "web": "", "verif": true, "tel": "03 87 81 80 00"},
  /* Ajout du 15 déc. 2026 : adresses recoupées */
  {"cat": "epiceries", "nom": "Marché Bazaar", "cuisine": "Épicerie iranienne, pâtisserie et plats à emporter", "adresse": "4051 rue Sainte-Catherine Ouest (H3Z 3J8)", "ville": "Montréal", "region": "Québec", "pays": "CA", "web": "http://bazaarfood.ca/", "verif": false, "tel": "438 771-8778"},
  {"cat": "epiceries", "nom": "Supermarché Akhavan", "cuisine": "Supermarché iranien et moyen-oriental, fondé à Montréal en 1989", "adresse": "6400 rue Saint-Jacques Ouest (H4B 1T6)", "ville": "Montréal", "region": "Québec", "pays": "CA", "web": "https://akhavanfood.com/fr/", "verif": false},
