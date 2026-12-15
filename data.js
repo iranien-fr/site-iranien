@@ -74,6 +74,18 @@ window.CATS = [
  ['photo','Photo et vidéo d’événements','عکاسی و فیلمبرداری'],['divers','Divers','گوناگون']
 ];
 window.FICHES = [
+ /* Ajout du 15 déc. 2026 : adresses recoupées */
+ {"cat": "epiceries", "nom": "Marché Bazaar", "cuisine": "Épicerie iranienne, pâtisserie et plats à emporter", "adresse": "4051 rue Sainte-Catherine Ouest (H3Z 3J8)", "ville": "Montréal", "region": "Québec", "pays": "CA", "web": "http://bazaarfood.ca/", "verif": false, "tel": "438 771-8778"},
+ {"cat": "epiceries", "nom": "Supermarché Akhavan", "cuisine": "Supermarché iranien et moyen-oriental, fondé à Montréal en 1989", "adresse": "6400 rue Saint-Jacques Ouest (H4B 1T6)", "ville": "Montréal", "region": "Québec", "pays": "CA", "web": "https://akhavanfood.com/fr/", "verif": false},
+ {"cat": "musique", "nom": "Centre des musiciens du monde – setar, tombak et daf", "cuisine": "Cours de setar et de percussions iraniennes", "adresse": "5043 rue Saint-Dominique (H2T 1V1)", "ville": "Montréal", "region": "Québec", "pays": "CA", "web": "https://centredesmusiciensdumonde.com/", "verif": false, "tel": "514 397-9226"},
+ {"cat": "musique", "nom": "Ateliers d’ethnomusicologie (ADEM) – musique iranienne", "cuisine": "Cours de tar, setar, daf et chant persan", "adresse": "10 rue de Montbrillant", "ville": "1201 Genève", "region": "Genève", "pays": "CH", "web": "https://adem.ch/", "verif": false, "tel": "+41 22 919 04 94"},
+ {"cat": "restaurants", "nom": "Kaboul Gourmet", "cuisine": "Cuisine afghane", "adresse": "14 rue Chenoise", "ville": "38000 Grenoble", "region": "Auvergne-Rhône-Alpes", "pays": "FR", "web": "", "verif": false, "tel": "04 76 51 11 58"},
+ {"cat": "restaurants", "nom": "Saveurs Afghanes", "cuisine": "Cuisine afghane", "adresse": "113 avenue Aristide Briand", "ville": "35000 Rennes", "region": "Bretagne", "pays": "FR", "web": "", "verif": false, "tel": "02 23 28 80 67"},
+ {"cat": "restaurants", "nom": "Rennes-Kabul", "cuisine": "Cuisine afghane", "adresse": "54 rue d’Antrain", "ville": "35000 Rennes", "region": "Bretagne", "pays": "FR", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Les Délices Afghans", "cuisine": "Cuisine afghane", "adresse": "150 rue Martainville", "ville": "76000 Rouen", "region": "Normandie", "pays": "FR", "web": "", "verif": false, "tel": "02 32 08 63 68"},
+ {"cat": "restaurants", "nom": "Le Kaboul", "cuisine": "Cuisine afghane", "adresse": "65 rue d’Amiens", "ville": "76000 Rouen", "region": "Normandie", "pays": "FR", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "Ariana (Rouen)", "cuisine": "Cuisine afghane", "adresse": "14 rue Victor Hugo", "ville": "76000 Rouen", "region": "Normandie", "pays": "FR", "web": "", "verif": false},
+ {"cat": "restaurants", "nom": "La Route de la Soie", "cuisine": "Cuisine afghane", "adresse": "10 rue des Martyrs", "ville": "14000 Caen", "region": "Normandie", "pays": "FR", "web": "", "verif": false},
  /* Épiceries, écoles, musique, librairie, associations : référencés par l’équipe à partir de sources publiques (déc. 2026), non encore confirmés */
  {"cat": "epiceries", "nom": "Eskan", "cuisine": "Épicerie fine iranienne : safran, pistaches, épicerie sucrée et salée, livres, coffrets ; vente en ligne", "adresse": "62 bis rue des Entrepreneurs", "ville": "75015 Paris", "region": "Île-de-France", "pays": "FR", "web": "https://www.maisoneskan.fr/", "verif": false, "tel": "01 45 77 06 16"},
  {"cat": "epiceries", "nom": "Sepide", "cuisine": "Épicerie iranienne : fruits secs, herbes, épices, safran", "adresse": "62 ter rue des Entrepreneurs", "ville": "75015 Paris", "region": "Île-de-France", "pays": "FR", "web": "", "verif": false},
