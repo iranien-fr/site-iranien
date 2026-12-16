@@ -27,6 +27,7 @@ const VILLES = [
   { slug: 'montreal', pays: 'CA', nom: 'Montréal', fa: 'مونترال', match: /Montréal|Laval|Longueuil|Brossard|Candiac|Westmount/, intro:
     'Montréal accueille l’une des plus importantes communautés persanophones du Canada francophone. Voici les restaurants iraniens et afghans de la ville et de ses environs.' },
 ];
+VILLES.sort((a, b) => a.nom.localeCompare(b.nom, 'fr')); /* listes de villes par ordre alphabétique */
 const PAYS_DE = v => v.pays || 'FR';
 
 const sandbox = {}; sandbox.window = sandbox; /* comme dans le navigateur : window = contexte global */
