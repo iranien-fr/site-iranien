@@ -6,6 +6,7 @@ const NAV = [
  ['/annuaire.html','Annuaire','راهنمای مشاغل','annuaire'],
  ['/associations.html','Réseaux pro','انجمن‌های حرفه‌ای','assos'],
  ['/agenda.html','Agenda','رویدادها','agenda'],
+ ['/a-la-une/','À la une','برگزیده','une'],
  ['/culture.html','Culture','فرهنگ','culture'],
  ['/cuisine.html','Cuisine','آشپزی','cuisine'],
  ['/pratique.html','Vie pratique','راهنمای زندگی','pratique'],
