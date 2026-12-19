@@ -12,6 +12,8 @@ const NAV = [
  ['/pratique.html','Vie pratique','راهنمای زندگی','pratique'],
  ['/a-propos.html','À propos','درباره ما','apropos']
 ];
+const FB_URL = 'https://www.facebook.com/iranien.org';
+const FB_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>`;
 const SLOGAN_FA = 'خانهٔ مشترک فارسی‌زبانان جهان فرانسوی‌زبان';
 /* Espace national courant (pages /france/, /belgique/…) : <body data-pays="FR"> */
 const PAYS_L = window.PAYS || [];
@@ -25,6 +27,7 @@ if (curPays && GUIDE_PAYS.includes(curPays.code)) NAV.find(n => n[3] === 'pratiq
 const head = document.getElementById('top');
 if (head) head.innerHTML = `<div class="wrap">
  <a class="brand" href="/">${LOGO}<span><b>Iranien.org</b><small>${SLOGAN_FA}</small></span></a>
+ <a class="fb-link" href="${FB_URL}" target="_blank" rel="noopener" aria-label="Iranien.org sur Facebook (nouvel onglet)" title="Suivez-nous sur Facebook">${FB_ICON}</a>
  <button class="navbtn" id="navbtn" aria-expanded="false" aria-controls="menu">Menu</button>
  <nav class="menu" id="menu" aria-label="Menu principal">${NAV.map(n=>`<a href="${n[0]}"${n[3]===page?' aria-current="page"':''}>${n[1]}<span>${n[2]}</span></a>`).join('')}<a class="menu-cta" href="/proposer.html"${page==='proposer'?' aria-current="page"':''}>Proposer<span>ثبت اطلاعات</span></a></nav>
  <div class="date">${SELECTEUR}<span class="dates"><span id="dfr"></span><span class="fa" id="dfa"></span></span></div></div>`;
@@ -35,7 +38,7 @@ if (foot) foot.innerHTML = `<div class="wrap">
  <p class="fa">خانهٔ مشترک فارسی‌زبانان در جهان فرانسوی‌زبان و همهٔ دوستداران زبان و فرهنگ فارسی. مستقل، غیرسیاسی و غیرمذهبی.</p></div>
  <div><h4>Explorer</h4><ul>${NAV.map(n=>`<li><a href="${n[0]}">${n[1]}</a></li>`).join('')}<li><a href="/decouvrir-iran.html">Découvrir l'Iran</a></li><li><a href="/proposer.html">Proposer une fiche ou un événement</a></li></ul></div>
  <div><h4>Par pays</h4><ul><li><a href="/">Accueil international</a></li>${PAYS_L.map(p=>`<li><a href="/${p.slug}/">${p.nom}</a></li>`).join('')}</ul></div>
- <div><h4>Contact</h4><p><a href="mailto:contact@iranien.org">contact@iranien.org</a></p><p>Une question, une correction, une idée ? Écrivez-nous.</p></div>
+ <div><h4>Contact</h4><p><a href="mailto:contact@iranien.org">contact@iranien.org</a></p><p><a class="fb-foot" href="${FB_URL}" target="_blank" rel="noopener" aria-label="Suivez-nous sur Facebook (nouvel onglet)">${FB_ICON}<span>Suivez-nous sur Facebook</span></a></p><p>Une question, une correction, une idée ? Écrivez-nous.</p></div>
  <div class="legal"><span>© ${new Date().getFullYear()} Iranien.org</span><span><a href="/a-propos.html#charte">Charte de neutralité</a> · <a href="/a-propos.html#mentions">Mentions légales</a> · <a href="/a-propos.html#confidentialite">Confidentialité</a></span></div></div>`;
 const d = new Date();
 const set = (id, txt) => { const e = document.getElementById(id); if (e) e.textContent = txt; };

@@ -137,3 +137,13 @@ h1 .fa,h2 .fa,h3 .fa,.sec .fa,.cat .fa,.card .fa,.brand small{text-align:left}
 .crumb{font-size:14px;color:var(--mute)}.crumb a{color:inherit}
 .f [hidden],[hidden]{display:none!important}
 @media(max-width:520px){.brand small{font-size:11px;max-width:170px;line-height:1.35}.brand b{font-size:23px}}
+
+/* Facebook */
+.fb-link{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);color:var(--tq);background:var(--bg);flex:0 0 auto;transition:color .15s,border-color .15s,background .15s}
+.fb-link:hover,.fb-link:focus-visible{color:#fff;background:var(--tq);border-color:var(--tq)}
+.fb-foot{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:500}
+.fb-foot svg{color:var(--saf)}
+.fb-foot:hover span{text-decoration:underline}
+.fb-follow{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--tq);color:var(--tq);text-decoration:none;font-weight:600}
+.fb-follow:hover,.fb-follow:focus-visible{background:var(--tq);color:#fff}
+@media(max-width:860px){.top .wrap{column-gap:10px}.brand{flex:1 1 0;min-width:0}.fb-link{width:42px;height:42px}}

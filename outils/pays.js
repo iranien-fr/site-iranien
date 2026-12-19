@@ -46,7 +46,7 @@ function page(p) {
   const autresPays = D.PAYS.filter(x => x !== p).map(x => `<a href="/${x.slug}/">${esc(x.nom)}</a>`).join('');
   const ld = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1, url, inLanguage: 'fr', description: desc,
-    isPartOf: { '@type': 'WebSite', name: 'Iranien.org', url: SITE + '/' },
+    isPartOf: { '@type': 'WebSite', name: 'Iranien.org', url: SITE + '/', sameAs: ['https://www.facebook.com/iranien.org'] },
     breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Accueil international', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: p.nom, item: url }] },

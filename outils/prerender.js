@@ -60,7 +60,7 @@ function jsonLdFor(file) {
   if (file === 'index.html') return {
     '@context': 'https://schema.org', '@type': 'WebSite', name: 'Iranien.org', alternateName: 'La maison commune des persanophones de l’espace francophone', url: SITE + '/',
     description: 'Annuaire, associations, agenda culturel et vie pratique des persanophones de l’espace francophone : France, Belgique, Suisse, Canada, Luxembourg et autres pays.',
-    inLanguage: ['fr', 'fa'], email: 'contact@iranien.org',
+    inLanguage: ['fr', 'fa'], email: 'contact@iranien.org', sameAs: ['https://www.facebook.com/iranien.org'],
     hasPart: D.PAYS.map(p => ({ '@type': 'WebPage', name: p.nom, url: `${SITE}/${p.slug}/` })),
   };
   if (file === 'associations.html') return {
