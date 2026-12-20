@@ -24,6 +24,8 @@ const VILLES = [
     'Les adresses persanophones de Nice et de la Côte d’Azur : restaurants, commerces et lieux où l’on parle persan.' },
   { slug: 'bruxelles', pays: 'BE', nom: 'Bruxelles', fa: 'بروکسل', match: /Bruxelles|Auderghem|Uccle|Etterbeek|Ixelles|Saint-Gilles|Schaerbeek|Woluwe|Anderlecht|Molenbeek|Forest|Jette/, intro:
     'Les adresses persanophones de Bruxelles et de sa région : restaurants iraniens, épicerie persane et lieux où l’on parle persan, du centre-ville à Uccle et Auderghem.' },
+  { slug: 'geneve', pays: 'CH', nom: 'Genève', fa: 'ژنو', match: /Genève|Carouge|Vernier|Lancy|Meyrin|Onex|Thônex|Chêne-Bourg|Plan-les-Ouates/, intro:
+    'Les adresses persanophones de Genève et de ses environs : restaurants iraniens des Pâquis aux Eaux-Vives, et ateliers où l’on apprend la musique iranienne.' },
   { slug: 'montreal', pays: 'CA', nom: 'Montréal', fa: 'مونترال', match: /Montréal|Laval|Longueuil|Brossard|Candiac|Westmount/, intro:
     'Montréal accueille l’une des plus importantes communautés persanophones du Canada francophone. Voici les restaurants iraniens et afghans de la ville et de ses environs.' },
 ];
