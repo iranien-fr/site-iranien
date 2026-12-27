@@ -80,16 +80,7 @@ function jsonLdFor(file) {
     const evs = D.EVENTS.filter(e => (e.fin || e.d) >= t && e.pays && !['Fête', 'Cinéma'].includes(e.type));
     return {
       '@context': 'https://schema.org', '@type': 'ItemList', name: 'Agenda culturel persan dans l’espace francophone', url: page,
-      itemListElement: evs.map((e, i) => {
-        const [lieu, ...reste] = e.lieu.split(',');
-        return { '@type': 'ListItem', position: i + 1, item: {
-          '@type': e.type === 'Exposition' ? 'ExhibitionEvent' : e.type === 'Théâtre' ? 'TheaterEvent' : e.type === 'Concert' ? 'MusicEvent' : 'Event',
-          name: e.titre.replace(/\s+/g, ' ').trim(), startDate: e.d, endDate: e.fin || undefined,
-          description: e.texte, url: /^https?:/.test(e.lien || '') ? e.lien : page,
-          eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-          location: { '@type': 'Place', name: lieu.trim(), address: { '@type': 'PostalAddress', streetAddress: reste.join(',').trim() || undefined, addressLocality: (e.lieu.match(/Paris|Foix/) || [lieu.trim()])[0], addressCountry: iso(e) } },
-        } };
-      }),
+      itemListElement: evs.map((e, i) => ({ '@type': 'ListItem', position: i + 1, item: evenement(e, { SITE, page, code: iso(e) }) })),
     };
   }
   if (file === 'annuaire.html') return {
@@ -98,6 +89,7 @@ function jsonLdFor(file) {
   };
 }
 
+const evenement = require('./evenements.js'); /* données structurées de l'agenda */
 require('./villes.js'); /* pages par ville, avant le pré-rendu */
 require('./pratique.js'); /* guides « Vie pratique » par pays */
 require('./pays.js');   /* espaces nationaux /france/, /belgique/… */
