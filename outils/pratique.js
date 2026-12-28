@@ -131,7 +131,7 @@ ${g.cartes.map(([chip, h, t, l, u]) => `   <div class="card"><span class="chip t
 <footer class="tile foot" id="foot"></footer>
 <script src="/data.js"></script>
 <script src="/main.js"></script>
-<script data-goatcounter="https://iranien.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://iranien.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>
 `;
